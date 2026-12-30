@@ -1,5 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { eq } from 'drizzle-orm';
 import {
   Actor,
   DivergenceAxis,
@@ -15,8 +14,19 @@ import {
   SamvaadaBundle,
   validateSamvaadaBundle,
 } from '../ingestion/index';
-import { getNeonDb } from '../db/client';
+import { getNeonDb, NeonDatabase } from '../db/client';
+import { wouldEdgeCreateCycleInDb } from '../db/queries';
+import {
+  actors,
+  edges,
+  nodeRevisions,
+  nodes,
+  pramanaSources,
+  sabhas,
+  stagingSubmissions,
+} from '../db/schema';
 import { compileDeliberativeBrief, DeliberativeBrief } from './briefCompiler';
+import { getAllStarterBundles } from './starterBundles';
 
 export interface StagingItem {
   id: string;
@@ -54,206 +64,186 @@ const AXIS_TO_EDGE: Record<DivergenceAxis, EdgeType> = {
   Value: 'CONTESTS_VALUE',
 };
 
-function loadSeedBundle(relativePath: string): SamvaadaBundle {
-  const fullPath = resolve(process.cwd(), relativePath);
-  const content = readFileSync(fullPath, 'utf8');
-  const validated = validateSamvaadaBundle(content);
-  if (!validated.valid || !validated.bundle) {
-    throw new Error(`Invalid seed bundle at ${relativePath}: ${JSON.stringify(validated.errors)}`);
+async function persistBundleToNeon(db: NeonDatabase, bundle: SamvaadaBundle): Promise<void> {
+  const existing = await db
+    .select({ id: sabhas.id })
+    .from(sabhas)
+    .where(eq(sabhas.slug, bundle.sabha.slug))
+    .limit(1);
+
+  if (existing.length > 0) {
+    return;
   }
-  return validated.bundle;
-}
 
-function buildClimateStarterBundle(): SamvaadaBundle {
-  return {
-    bundle_version: '0.1',
-    sabha: {
-      slug: 'grid-baseload-storage-vs-nuclear',
-      title: 'Clean Grid Baseload: Small Modular Nuclear vs. Long-Duration Storage',
-      domain_category: 'Science, Technology & Society',
-      subdomain: 'Climate, Energy & Development Trade-offs',
-      framing_question:
-        'For rapid 2035 grid decarbonization, should public capital prioritize firm SMR nuclear capacity or LFP/long-duration storage overbuild?',
-      sensitivity_tier: 'Standard',
-      primary_lang: 'en',
-      human_steward: 'Sanjay Chitnis',
-      ai_assisted: false,
-      actor_tier: 'Verified',
-    },
-    sources: [
-      {
-        key: 'IEA2025',
-        citation: 'IEA World Energy Outlook (2025) — Grid Firming & LCOE tables',
-        status: 'EXISTS',
-        locator: 'Ch. 4, Grid Flexibility',
-      },
-      {
-        key: 'NREL2024',
-        citation: 'NREL Annual Technology Baseline (2024) — Utility Battery & Nuclear CAPEX',
-        status: 'EXISTS',
-        locator: 'ATB 2024 Summary',
-      },
-    ],
-    nodes: [
-      {
-        id: 'baseload-claim-1',
-        type: 'Claim',
-        status: 'SteelmanVerified',
-        nyaya_label: 'Pratijna',
-        plain_label: 'Core Claim',
-        samsaya: 'Can storage + renewables alone meet multi-day winter dunkelflaute reliability?',
-        statement:
-          'Firm clean generation (nuclear/geothermal) lowers total system cost once renewable share exceeds 80%.',
-        steelman_verified: true,
-        citations: ['IEA2025'],
-        falsification_triggers: ['100-hour iron-air storage falls below $20/kWh installed by 2030'],
-      },
-      {
-        id: 'storage-purvapaksha-1',
-        type: 'Purvapaksha',
-        status: 'SteelmanVerified',
-        divergence_axis: 'Evidence',
-        nyaya_label: 'Purvapaksha',
-        plain_label: 'Best Opposing View (Steelman)',
-        statement:
-          'Solar + 8-hour LFP + geographic transmission interconnect delivers faster MW/year deployment without nuclear schedule-overrun risk.',
-        steelman_verified: true,
-        citations: ['NREL2024'],
-        falsification_triggers: [],
-      },
-      {
-        id: 'timeline-value-1',
-        type: 'AssumptionValue',
-        status: 'Open',
-        divergence_axis: 'Value',
-        nyaya_label: 'Axiom',
-        plain_label: 'Value Trade-off',
-        statement:
-          'Near-term 2030 cumulative emissions reduction may outweigh 2040 steady-state grid cost minimization.',
-        steelman_verified: false,
-        citations: ['IEA2025'],
-        falsification_triggers: [],
-      },
-    ],
-    edges: [
-      {
-        from: 'storage-purvapaksha-1',
-        to: 'baseload-claim-1',
-        type: 'CONTESTS_EVIDENCE',
-        rationale: 'Disputes SMR delivery timelines and empirical cost curves against LFP deployment.',
-      },
-      {
-        from: 'timeline-value-1',
-        to: 'baseload-claim-1',
-        type: 'CONTESTS_VALUE',
-        rationale: 'Weights 2030 emissions urgency above long-run firm-capacity cost optimality.',
-      },
-    ],
-    syntheses: [
-      {
-        id: 'baseload-synthesis',
-        target_node_id: 'baseload-claim-1',
-        outcome: 'SIDDHANTA_WITH_DISSENT',
-        dissent_preserved: true,
-        prayojana: 'Determines public R&D vs deployment subsidy split.',
-        summary:
-          'Broad convergence that both storage and transmission are needed immediately; divergence remains on 2035 firm nuclear cost risk.',
-      },
-    ],
-  };
-}
+  const [steward] = await db
+    .insert(actors)
+    .values({
+      identityTier: 'Verified',
+      displayName: bundle.sabha.human_steward,
+    })
+    .returning();
 
-function buildSensitiveWhistleblowerBundle(): SamvaadaBundle {
-  return {
-    bundle_version: '0.1',
-    sabha: {
-      slug: 'ai-audit-whistleblower-protections',
-      title: 'Frontier AI Safety Disclosures & Protected Audit Channels',
-      domain_category: 'Governance & Public Policy',
-      subdomain: 'Digital Rights, Free Speech & Security',
-      framing_question:
-        'How should safety-critical model evaluation failures be escalated when internal reporting channels face commercial conflict?',
-      sensitivity_tier: 'Sensitive',
-      primary_lang: 'en',
-      human_steward: 'Sanjay Chitnis',
-      ai_assisted: false,
-      actor_tier: 'Verified',
-    },
-    sources: [
-      {
-        key: 'Greenblatt2024',
-        citation: 'Greenblatt et al. (2024), Alignment Faking in Large Language Models',
-        uri_or_doi: 'https://arxiv.org/abs/2412.14093',
-        status: 'VERIFIED',
-        locator: 'PDF p. 1, abstract',
-      },
-    ],
-    nodes: [
-      {
-        id: 'whistle-claim-1',
-        type: 'Claim',
-        status: 'Open',
-        nyaya_label: 'Pratijna',
-        plain_label: 'Core Claim',
-        samsaya: 'Do NDA exemptions require an independent third-party escrow before public disclosure?',
-        statement:
-          'Verified external safety auditors need legally protected escrow channels before public release of frontier model vulnerabilities.',
-        steelman_verified: false,
-        citations: ['Greenblatt2024'],
-        falsification_triggers: [],
-      },
-    ],
-    edges: [],
-    syntheses: [],
-  };
+  const [sabhaRow] = await db
+    .insert(sabhas)
+    .values({
+      slug: bundle.sabha.slug,
+      title: bundle.sabha.title,
+      domainCategory: bundle.sabha.domain_category,
+      subdomain: bundle.sabha.subdomain,
+      framingQuestion: bundle.sabha.framing_question,
+      sensitivityTier: bundle.sabha.sensitivity_tier,
+      primaryLang: bundle.sabha.primary_lang,
+      stewardActorId: steward!.id,
+    })
+    .returning();
+
+  const keyToUuid = new Map<string, string>();
+  for (const bNode of bundle.nodes) {
+    const [inserted] = await db
+      .insert(nodes)
+      .values({
+        sabhaId: sabhaRow!.id,
+        canonicalKey: bNode.id,
+        nodeType: bNode.type,
+        livingState: bNode.status,
+        divergenceAxis: bNode.divergence_axis ?? null,
+        visayaRef: bNode.visaya ?? null,
+        samsaya: bNode.samsaya ?? null,
+        statement: bNode.statement,
+        nyayaLabel: bNode.nyaya_label ?? null,
+        plainLabel: bNode.plain_label ?? null,
+        steelmanVerified: bNode.steelman_verified,
+        hasPramana: bNode.citations.length > 0,
+        createdByActorId: steward!.id,
+        aiAssisted: bundle.sabha.ai_assisted,
+      })
+      .returning();
+
+    keyToUuid.set(bNode.id, inserted!.id);
+
+    await db.insert(nodeRevisions).values({
+      nodeId: inserted!.id,
+      revisionNum: 1,
+      contentHash: `seed-${bNode.id}`,
+      snapshot: bNode,
+      changeReason: 'Initial seed import',
+      actorId: steward!.id,
+    });
+  }
+
+  for (const bEdge of bundle.edges) {
+    const srcId = keyToUuid.get(bEdge.from);
+    const tgtId = keyToUuid.get(bEdge.to);
+    if (srcId && tgtId) {
+      await db.insert(edges).values({
+        sabhaId: sabhaRow!.id,
+        sourceNodeId: srcId,
+        targetNodeId: tgtId,
+        edgeType: bEdge.type,
+        divergenceAxis: bEdge.divergence_axis ?? null,
+        rationale: bEdge.rationale ?? null,
+        createdByActorId: steward!.id,
+      });
+    }
+  }
+
+  for (const src of bundle.sources) {
+    await db.insert(pramanaSources).values({
+      sabhaId: sabhaRow!.id,
+      citationKey: src.key,
+      titleCitation: src.citation,
+      uriOrDoi: src.uri_or_doi ?? null,
+      verificationStatus: src.status,
+      locator: src.locator ?? null,
+    });
+  }
 }
 
 class SabhaStore {
-  private readonly sabhas = new Map<string, SabhaRecord>();
-  private initialized = false;
+  private readonly memorySabhas = new Map<string, SabhaRecord>();
+  private memoryInitialized = false;
 
-  private ensureInitialized(): void {
-    if (this.initialized) {
+  private ensureMemoryInitialized(): void {
+    if (this.memoryInitialized) {
       return;
     }
-    this.initialized = true;
+    this.memoryInitialized = true;
 
-    const backend = getNeonDb() ? 'neon-postgres' : 'memory-seed';
-
-    const seedBundles: SamvaadaBundle[] = [
-      loadSeedBundle('data/seeds/purushartha-alignment-r1.samvaada.md'),
-      buildClimateStarterBundle(),
-      buildSensitiveWhistleblowerBundle(),
-    ];
-
-    for (const bundle of seedBundles) {
+    for (const bundle of getAllStarterBundles()) {
       const validated = validateSamvaadaBundle(bundle);
       if (validated.valid && validated.graph) {
-        this.sabhas.set(bundle.sabha.slug, {
+        this.memorySabhas.set(bundle.sabha.slug, {
           slug: bundle.sabha.slug,
           bundle,
           graph: validated.graph,
           quarantineQueue: [],
-          storageBackend: backend,
+          storageBackend: 'memory-seed',
         });
       }
     }
   }
 
-  public listSabhas(): Array<{
-    slug: string;
-    title: string;
-    domainCategory: string;
-    subdomain: string;
-    framingQuestion: string;
-    sensitivityTier: SensitivityTier;
-    nodeCount: number;
-    edgeCount: number;
-    quarantineCount: number;
-    storageBackend: 'neon-postgres' | 'memory-seed';
-  }> {
-    this.ensureInitialized();
-    return Array.from(this.sabhas.values()).map((rec) => ({
+  public async seedAllStarterBundlesToNeon(): Promise<number> {
+    const db = getNeonDb();
+    if (!db) return 0;
+
+    let seeded = 0;
+    for (const bundle of getAllStarterBundles()) {
+      await persistBundleToNeon(db, bundle);
+      seeded++;
+    }
+    return seeded;
+  }
+
+  public async listSabhas(): Promise<
+    Array<{
+      slug: string;
+      title: string;
+      domainCategory: string;
+      subdomain: string;
+      framingQuestion: string;
+      sensitivityTier: SensitivityTier;
+      nodeCount: number;
+      edgeCount: number;
+      quarantineCount: number;
+      storageBackend: 'neon-postgres' | 'memory-seed';
+    }>
+  > {
+    const db = getNeonDb();
+    if (db) {
+      try {
+        const dbSabhas = await db.select().from(sabhas);
+        if (dbSabhas.length === 0) {
+          await this.seedAllStarterBundlesToNeon();
+        }
+        const refreshedSabhas = dbSabhas.length > 0 ? dbSabhas : await db.select().from(sabhas);
+        const allNodes = await db.select({ id: nodes.id, sabhaId: nodes.sabhaId }).from(nodes);
+        const allEdges = await db.select({ id: edges.id, sabhaId: edges.sabhaId }).from(edges);
+        const allStaging = await db
+          .select({ sabhaId: stagingSubmissions.sabhaId, status: stagingSubmissions.reviewStatus })
+          .from(stagingSubmissions);
+
+        return refreshedSabhas.map((s) => ({
+          slug: s.slug,
+          title: s.title,
+          domainCategory: s.domainCategory,
+          subdomain: s.subdomain,
+          framingQuestion: s.framingQuestion,
+          sensitivityTier: s.sensitivityTier,
+          nodeCount: allNodes.filter((n) => n.sabhaId === s.id).length,
+          edgeCount: allEdges.filter((e) => e.sabhaId === s.id).length,
+          quarantineCount: allStaging.filter(
+            (q) => q.sabhaId === s.id && q.status === 'PendingReview',
+          ).length,
+          storageBackend: 'neon-postgres',
+        }));
+      } catch {
+        // Fallback cleanly to local seed store if Postgres endpoint is unreachable locally
+      }
+    }
+
+    this.ensureMemoryInitialized();
+    return Array.from(this.memorySabhas.values()).map((rec) => ({
       slug: rec.slug,
       title: rec.bundle.sabha.title,
       domainCategory: rec.bundle.sabha.domain_category,
@@ -267,53 +257,300 @@ class SabhaStore {
     }));
   }
 
-  public getSabha(slug: string): {
+  public async getSabha(slug: string): Promise<{
     record: SabhaRecord;
     brief: DeliberativeBrief;
     nodes: SabhaNode[];
     edges: ReturnType<EpistemicGraph['listEdges']>;
     revisionsByNode: Record<string, ReturnType<EpistemicGraph['getRevisions']>>;
-  } | null {
-    this.ensureInitialized();
-    const rec = this.sabhas.get(slug);
+  } | null> {
+    const db = getNeonDb();
+    if (db) {
+      try {
+        const [sabhaRow] = await db.select().from(sabhas).where(eq(sabhas.slug, slug)).limit(1);
+        if (sabhaRow) {
+          const [dbNodes, dbEdges, dbSources, dbStaging, dbSteward] = await Promise.all([
+            db.select().from(nodes).where(eq(nodes.sabhaId, sabhaRow.id)),
+            db.select().from(edges).where(eq(edges.sabhaId, sabhaRow.id)),
+            db.select().from(pramanaSources).where(eq(pramanaSources.sabhaId, sabhaRow.id)),
+            db.select().from(stagingSubmissions).where(eq(stagingSubmissions.sabhaId, sabhaRow.id)),
+            db.select().from(actors).where(eq(actors.id, sabhaRow.stewardActorId)).limit(1),
+          ]);
+
+          const uuidToKey = new Map(dbNodes.map((n) => [n.id, n.canonicalKey]));
+          const graph = new EpistemicGraph();
+          const stewardActor: Actor = {
+            id: sabhaRow.stewardActorId,
+            tier: 'Verified',
+            role: 'Curator',
+            displayName: dbSteward[0]?.displayName ?? 'Steward',
+          };
+
+          for (const n of dbNodes) {
+            graph.addNode(
+              {
+                id: n.canonicalKey,
+                canonicalKey: n.canonicalKey,
+                nodeType: n.nodeType,
+                livingState: n.livingState,
+                statement: n.statement,
+                ...(n.divergenceAxis ? { divergenceAxis: n.divergenceAxis } : {}),
+                ...(n.visayaRef ? { visayaRef: n.visayaRef } : {}),
+                ...(n.samsaya ? { samsaya: n.samsaya } : {}),
+                ...(n.nyayaLabel ? { nyayaLabel: n.nyayaLabel } : {}),
+                ...(n.plainLabel ? { plainLabel: n.plainLabel } : {}),
+                steelmanVerified: n.steelmanVerified,
+                hasPramana: n.hasPramana,
+                isPracticeSandbox: n.isPracticeSandbox,
+                aiAssisted: n.aiAssisted,
+                createdByActorId: n.createdByActorId,
+                createdAt: n.createdAt.toISOString(),
+              },
+              stewardActor,
+              'Loaded from Neon Postgres',
+            );
+          }
+
+          for (const e of dbEdges) {
+            const srcKey = uuidToKey.get(e.sourceNodeId);
+            const tgtKey = uuidToKey.get(e.targetNodeId);
+            if (srcKey && tgtKey) {
+              graph.addEdge(
+                {
+                  id: e.id,
+                  sourceNodeId: srcKey,
+                  targetNodeId: tgtKey,
+                  edgeType: e.edgeType,
+                  ...(e.divergenceAxis ? { divergenceAxis: e.divergenceAxis } : {}),
+                  ...(e.rationale ? { rationale: e.rationale } : {}),
+                  createdByActorId: e.createdByActorId,
+                  createdAt: e.createdAt.toISOString(),
+                },
+                stewardActor,
+              );
+            }
+          }
+
+          const starterMatch = getAllStarterBundles().find((b) => b.sabha.slug === slug);
+          const bundle: SamvaadaBundle = {
+            bundle_version: '0.1',
+            sabha: {
+              slug: sabhaRow.slug,
+              title: sabhaRow.title,
+              domain_category: sabhaRow.domainCategory,
+              subdomain: sabhaRow.subdomain,
+              framing_question: sabhaRow.framingQuestion,
+              sensitivity_tier: sabhaRow.sensitivityTier,
+              primary_lang: sabhaRow.primaryLang,
+              human_steward: dbSteward[0]?.displayName ?? 'Sanjay Chitnis',
+              ai_assisted: false,
+              actor_tier: 'Verified',
+            },
+            sources: dbSources.map((src) => ({
+              key: src.citationKey,
+              citation: src.titleCitation,
+              ...(src.uriOrDoi ? { uri_or_doi: src.uriOrDoi } : {}),
+              status: src.verificationStatus,
+              ...(src.locator ? { locator: src.locator } : {}),
+            })),
+            nodes: dbNodes.map((n) => ({
+              id: n.canonicalKey,
+              type: n.nodeType,
+              status: n.livingState,
+              ...(n.divergenceAxis ? { divergence_axis: n.divergenceAxis } : {}),
+              ...(n.nyayaLabel ? { nyaya_label: n.nyayaLabel } : {}),
+              ...(n.plainLabel ? { plain_label: n.plainLabel } : {}),
+              ...(n.visayaRef ? { visaya: n.visayaRef } : {}),
+              ...(n.samsaya ? { samsaya: n.samsaya } : {}),
+              statement: n.statement,
+              steelman_verified: n.steelmanVerified,
+              citations: n.hasPramana ? ['registered'] : [],
+              falsification_triggers: [],
+            })),
+            edges: dbEdges.map((e) => ({
+              id: e.id,
+              from: uuidToKey.get(e.sourceNodeId) ?? e.sourceNodeId,
+              to: uuidToKey.get(e.targetNodeId) ?? e.targetNodeId,
+              type: e.edgeType,
+              ...(e.divergenceAxis ? { divergence_axis: e.divergenceAxis } : {}),
+              ...(e.rationale ? { rationale: e.rationale } : {}),
+            })),
+            syntheses: starterMatch?.syntheses ?? [],
+          };
+
+          const graphNodes = graph.listNodes();
+          const revisionsByNode: Record<string, ReturnType<EpistemicGraph['getRevisions']>> = {};
+          for (const node of graphNodes) {
+            revisionsByNode[node.id] = graph.getRevisions(node.id);
+          }
+
+          const record: SabhaRecord = {
+            slug,
+            bundle,
+            graph,
+            quarantineQueue: dbStaging.map((q) => ({
+              id: q.id,
+              sabhaSlug: slug,
+              submittedBy: q.isAnonymous ? 'Scoped Anonymous' : 'Contributor',
+              isAnonymous: q.isAnonymous,
+              status: q.reviewStatus,
+              bundle: q.rawPayload as SamvaadaBundle,
+              warnings: [],
+              createdAt: q.createdAt.toISOString(),
+            })),
+            storageBackend: 'neon-postgres',
+          };
+
+          return {
+            record,
+            brief: compileDeliberativeBrief(bundle, graph),
+            nodes: graphNodes,
+            edges: graph.listEdges(),
+            revisionsByNode,
+          };
+        }
+      } catch {
+        // Fallback cleanly to local seed store
+      }
+    }
+
+    this.ensureMemoryInitialized();
+    const rec = this.memorySabhas.get(slug);
     if (!rec) {
       return null;
     }
 
-    const nodes = rec.graph.listNodes();
+    const graphNodes = rec.graph.listNodes();
     const revisionsByNode: Record<string, ReturnType<EpistemicGraph['getRevisions']>> = {};
-    for (const node of nodes) {
+    for (const node of graphNodes) {
       revisionsByNode[node.id] = rec.graph.getRevisions(node.id);
     }
 
     return {
       record: rec,
       brief: compileDeliberativeBrief(rec.bundle, rec.graph),
-      nodes,
+      nodes: graphNodes,
       edges: rec.graph.listEdges(),
       revisionsByNode,
     };
   }
 
-  public ingestBundle(slug: string, rawInput: string | unknown): BundleValidationResult {
-    this.ensureInitialized();
-    const rec = this.sabhas.get(slug);
-    const existingNodes = rec ? rec.graph.listNodes() : [];
+  public async ingestBundle(
+    slug: string,
+    rawInput: string | unknown,
+  ): Promise<BundleValidationResult> {
+    const existing = await this.getSabha(slug);
+    const existingNodes = existing ? existing.nodes : [];
 
     const result = validateSamvaadaBundle(rawInput, { existingNodes });
     if (!result.valid || !result.bundle || !result.graph) {
       return result;
     }
 
+    const db = getNeonDb();
+    if (db) {
+      try {
+        const [sabhaRow] = await db.select().from(sabhas).where(eq(sabhas.slug, slug)).limit(1);
+        if (!sabhaRow) {
+          await persistBundleToNeon(db, result.bundle);
+          return result;
+        }
+
+        const [submitter] = await db
+          .insert(actors)
+          .values({
+            identityTier: result.bundle.sabha.actor_tier,
+            displayName: result.bundle.sabha.human_steward,
+          })
+          .returning();
+
+        if (result.routeToQuarantine) {
+          await db.insert(stagingSubmissions).values({
+            sabhaId: sabhaRow.id,
+            bundleFormat: 'MarkdownYAML',
+            rawPayload: result.bundle,
+            submittedByActorId: submitter!.id,
+            isAnonymous: true,
+            validationReport: { warnings: result.warnings, duplicateHints: result.duplicateHints },
+            reviewStatus: 'PendingReview',
+          });
+          return result;
+        }
+
+        const dbNodes = await db.select().from(nodes).where(eq(nodes.sabhaId, sabhaRow.id));
+        const keyToUuid = new Map(dbNodes.map((n) => [n.canonicalKey, n.id]));
+
+        for (const bNode of result.bundle.nodes) {
+          if (!keyToUuid.has(bNode.id)) {
+            const [inserted] = await db
+              .insert(nodes)
+              .values({
+                sabhaId: sabhaRow.id,
+                canonicalKey: bNode.id,
+                nodeType: bNode.type,
+                livingState: bNode.status,
+                divergenceAxis: bNode.divergence_axis ?? null,
+                visayaRef: bNode.visaya ?? null,
+                samsaya: bNode.samsaya ?? null,
+                statement: bNode.statement,
+                nyayaLabel: bNode.nyaya_label ?? null,
+                plainLabel: bNode.plain_label ?? null,
+                steelmanVerified: bNode.steelman_verified,
+                hasPramana: bNode.citations.length > 0,
+                createdByActorId: submitter!.id,
+                aiAssisted: result.bundle.sabha.ai_assisted,
+              })
+              .returning();
+            keyToUuid.set(bNode.id, inserted!.id);
+          }
+        }
+
+        for (const bEdge of result.bundle.edges) {
+          const srcId = keyToUuid.get(bEdge.from);
+          const tgtId = keyToUuid.get(bEdge.to);
+          if (srcId && tgtId) {
+            const createsCycle = await wouldEdgeCreateCycleInDb(db, sabhaRow.id, srcId, tgtId);
+            if (createsCycle) {
+              throw new EpistemicDomainError(
+                'CYCLE_DETECTED',
+                `Edge "${bEdge.from}" -> "${bEdge.to}" rejected by DB recursive CTE cycle check.`,
+              );
+            }
+            await db.insert(edges).values({
+              sabhaId: sabhaRow.id,
+              sourceNodeId: srcId,
+              targetNodeId: tgtId,
+              edgeType: bEdge.type,
+              divergenceAxis: bEdge.divergence_axis ?? null,
+              rationale: bEdge.rationale ?? null,
+              createdByActorId: submitter!.id,
+            });
+          }
+        }
+
+        return result;
+      } catch (err) {
+        if (err instanceof EpistemicDomainError) {
+          return {
+            ...result,
+            valid: false,
+            errors: [{ code: err.code, message: err.message }],
+          };
+        }
+        // Fallback to memory store if DB unreachable locally
+      }
+    }
+
+    this.ensureMemoryInitialized();
+    const rec = this.memorySabhas.get(slug);
     if (!rec) {
-      const newRec: SabhaRecord = {
+      this.memorySabhas.set(result.bundle.sabha.slug, {
         slug: result.bundle.sabha.slug,
         bundle: result.bundle,
         graph: result.graph,
         quarantineQueue: [],
-        storageBackend: getNeonDb() ? 'neon-postgres' : 'memory-seed',
-      };
-      this.sabhas.set(newRec.slug, newRec);
+        storageBackend: 'memory-seed',
+      });
       return result;
     }
 
@@ -346,18 +583,19 @@ class SabhaStore {
     for (const edge of result.graph.listEdges()) {
       rec.graph.addEdge(edge, actor);
     }
-
     return result;
   }
 
-  public contestClaim(slug: string, input: ContestClaimInput): {
+  public async contestClaim(
+    slug: string,
+    input: ContestClaimInput,
+  ): Promise<{
     status: 'integrated' | 'quarantined';
     purvapakshaNodeId?: string;
     counterNodeId?: string;
-  } {
-    this.ensureInitialized();
-    const rec = this.sabhas.get(slug);
-    if (!rec) {
+  }> {
+    const existing = await this.getSabha(slug);
+    if (!existing) {
       throw new EpistemicDomainError('MISSING_NODE', `Sabha "${slug}" not found.`);
     }
 
@@ -367,7 +605,10 @@ class SabhaStore {
       role: 'Contributor',
     };
 
-    const boundary = evaluateSubmissionBoundary(rec.bundle.sabha.sensitivity_tier, actor);
+    const boundary = evaluateSubmissionBoundary(
+      existing.record.bundle.sabha.sensitivity_tier,
+      actor,
+    );
 
     if (!input.steelmanConfirmed || !input.purvapakshaSummary.trim()) {
       throw new EpistemicDomainError(
@@ -376,64 +617,147 @@ class SabhaStore {
       );
     }
 
+    const stamp = Date.now();
+    const purvaKey = `purva-${stamp}`;
+    const counterKey = `contest-${stamp}`;
+
+    const db = getNeonDb();
+    if (db) {
+      try {
+        const [sabhaRow] = await db.select().from(sabhas).where(eq(sabhas.slug, slug)).limit(1);
+        if (sabhaRow) {
+          const [actorRow] = await db
+            .insert(actors)
+            .values({
+              identityTier: input.actorTier,
+              displayName: input.actorTier === 'Verified' ? input.actorId : 'Scoped Anonymous',
+            })
+            .returning();
+
+          if (boundary.routeToQuarantine) {
+            await db.insert(stagingSubmissions).values({
+              sabhaId: sabhaRow.id,
+              bundleFormat: 'ContestAction',
+              rawPayload: input,
+              submittedByActorId: actorRow!.id,
+              isAnonymous: true,
+              validationReport: { warnings: [{ code: 'QUARANTINE_REQUIRED', message: boundary.reason }] },
+              reviewStatus: 'PendingReview',
+            });
+            return { status: 'quarantined' };
+          }
+
+          const [targetNodeRow] = await db
+            .select()
+            .from(nodes)
+            .where(eq(nodes.canonicalKey, input.targetNodeId))
+            .limit(1);
+          if (!targetNodeRow) {
+            throw new EpistemicDomainError(
+              'MISSING_NODE',
+              `Target node "${input.targetNodeId}" not found.`,
+            );
+          }
+
+          await db.insert(nodes).values({
+            sabhaId: sabhaRow.id,
+            canonicalKey: purvaKey,
+            nodeType: 'Purvapaksha',
+            livingState: 'Open',
+            divergenceAxis: input.divergenceAxis,
+            nyayaLabel: 'Purvapaksha',
+            plainLabel: 'Best Opposing View (Steelman)',
+            statement: input.purvapakshaSummary.trim(),
+            steelmanVerified: false,
+            hasPramana: (input.citationKeys?.length ?? 0) > 0,
+            createdByActorId: actorRow!.id,
+            aiAssisted: false,
+          });
+
+          const [counterRow] = await db
+            .insert(nodes)
+            .values({
+              sabhaId: sabhaRow.id,
+              canonicalKey: counterKey,
+              nodeType:
+                input.divergenceAxis === 'Evidence'
+                  ? 'Evidence'
+                  : input.divergenceAxis === 'Value'
+                    ? 'AssumptionValue'
+                    : 'Reasoning',
+              livingState: 'Open',
+              divergenceAxis: input.divergenceAxis,
+              nyayaLabel:
+                input.divergenceAxis === 'Evidence'
+                  ? 'Pramana'
+                  : input.divergenceAxis === 'Value'
+                    ? 'Axiom'
+                    : 'Tarka',
+              plainLabel: `${input.divergenceAxis} Rebuttal`,
+              statement: input.counterStatement.trim(),
+              steelmanVerified: false,
+              hasPramana: (input.citationKeys?.length ?? 0) > 0,
+              createdByActorId: actorRow!.id,
+              aiAssisted: false,
+            })
+            .returning();
+
+          await db.insert(edges).values({
+            sabhaId: sabhaRow.id,
+            sourceNodeId: counterRow!.id,
+            targetNodeId: targetNodeRow.id,
+            edgeType: AXIS_TO_EDGE[input.divergenceAxis],
+            divergenceAxis: input.divergenceAxis,
+            rationale: `Steelman acknowledged (${purvaKey})`,
+            createdByActorId: actorRow!.id,
+          });
+
+          if (targetNodeRow.livingState === 'ProvisionalSiddhanta') {
+            await db
+              .update(nodes)
+              .set({ livingState: 'Contested' })
+              .where(eq(nodes.id, targetNodeRow.id));
+          }
+
+          return {
+            status: 'integrated',
+            purvapakshaNodeId: purvaKey,
+            counterNodeId: counterKey,
+          };
+        }
+      } catch (err) {
+        if (err instanceof EpistemicDomainError) {
+          throw err;
+        }
+        // Fallback to memory store if DB unreachable locally
+      }
+    }
+
+    this.ensureMemoryInitialized();
+    const rec = this.memorySabhas.get(slug);
+    if (!rec) {
+      throw new EpistemicDomainError('MISSING_NODE', `Sabha "${slug}" not found.`);
+    }
+
     if (boundary.routeToQuarantine) {
-      const stagedBundle: SamvaadaBundle = {
-        bundle_version: '0.1',
-        sabha: {
-          ...rec.bundle.sabha,
-          human_steward: input.actorId,
-          actor_tier: 'ScopedAnonymous',
-        },
-        sources: [],
-        nodes: [
-          {
-            id: `anon-contest-${Date.now()}`,
-            type: 'Reasoning',
-            status: 'Open',
-            divergence_axis: input.divergenceAxis,
-            statement: input.counterStatement,
-            steelman_verified: false,
-            citations: input.citationKeys ?? [],
-            falsification_triggers: [],
-          },
-        ],
-        edges: [
-          {
-            from: `anon-contest-${Date.now()}`,
-            to: input.targetNodeId,
-            type: AXIS_TO_EDGE[input.divergenceAxis],
-            rationale: input.purvapakshaSummary,
-          },
-        ],
-        syntheses: [],
-      };
       rec.quarantineQueue.push({
         id: `stage-${rec.quarantineQueue.length + 1}`,
         sabhaSlug: slug,
         submittedBy: 'Scoped Anonymous',
         isAnonymous: true,
         status: 'PendingReview',
-        bundle: stagedBundle,
-        warnings: [
-          {
-            code: 'QUARANTINE_REQUIRED',
-            message: boundary.reason,
-          },
-        ],
+        bundle: rec.bundle,
+        warnings: [{ code: 'QUARANTINE_REQUIRED', message: boundary.reason }],
         createdAt: new Date().toISOString(),
       });
       return { status: 'quarantined' };
     }
 
     const now = new Date().toISOString();
-    const stamp = Date.now();
-    const purvaId = `purva-${stamp}`;
-    const counterId = `contest-${stamp}`;
-
     rec.graph.addNode(
       {
-        id: purvaId,
-        canonicalKey: purvaId,
+        id: purvaKey,
+        canonicalKey: purvaKey,
         nodeType: 'Purvapaksha',
         livingState: 'Open',
         divergenceAxis: input.divergenceAxis,
@@ -453,12 +777,22 @@ class SabhaStore {
 
     rec.graph.addNode(
       {
-        id: counterId,
-        canonicalKey: counterId,
-        nodeType: input.divergenceAxis === 'Evidence' ? 'Evidence' : input.divergenceAxis === 'Value' ? 'AssumptionValue' : 'Reasoning',
+        id: counterKey,
+        canonicalKey: counterKey,
+        nodeType:
+          input.divergenceAxis === 'Evidence'
+            ? 'Evidence'
+            : input.divergenceAxis === 'Value'
+              ? 'AssumptionValue'
+              : 'Reasoning',
         livingState: 'Open',
         divergenceAxis: input.divergenceAxis,
-        nyayaLabel: input.divergenceAxis === 'Evidence' ? 'Pramana' : input.divergenceAxis === 'Value' ? 'Axiom' : 'Tarka',
+        nyayaLabel:
+          input.divergenceAxis === 'Evidence'
+            ? 'Pramana'
+            : input.divergenceAxis === 'Value'
+              ? 'Axiom'
+              : 'Tarka',
         plainLabel: `${input.divergenceAxis} Rebuttal`,
         statement: input.counterStatement.trim(),
         steelmanVerified: false,
@@ -475,11 +809,11 @@ class SabhaStore {
     rec.graph.addEdge(
       {
         id: `edge-${stamp}`,
-        sourceNodeId: counterId,
+        sourceNodeId: counterKey,
         targetNodeId: input.targetNodeId,
         edgeType: AXIS_TO_EDGE[input.divergenceAxis],
         divergenceAxis: input.divergenceAxis,
-        rationale: `Steelman acknowledged (${purvaId})`,
+        rationale: `Steelman acknowledged (${purvaKey})`,
         createdByActorId: actor.id,
         createdAt: now,
       },
@@ -488,8 +822,8 @@ class SabhaStore {
 
     return {
       status: 'integrated',
-      purvapakshaNodeId: purvaId,
-      counterNodeId: counterId,
+      purvapakshaNodeId: purvaKey,
+      counterNodeId: counterKey,
     };
   }
 }

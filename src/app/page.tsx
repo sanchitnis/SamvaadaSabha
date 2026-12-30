@@ -3,10 +3,10 @@ import { sabhaService } from '@/services/sabhaService';
 
 export const dynamic = 'force-dynamic';
 
-export default function HomePage() {
-  const sabhas = sabhaService.listSabhas();
+export default async function HomePage() {
+  const sabhas = await sabhaService.listSabhas();
   const firstSlug = sabhas[0]?.slug ?? 'purushartha-alignment-r1';
-  const initial = sabhaService.getSabha(firstSlug)!;
+  const initial = (await sabhaService.getSabha(firstSlug))!;
 
   return (
     <main>

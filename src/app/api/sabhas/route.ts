@@ -3,7 +3,7 @@ import { sabhaService } from '@/services/sabhaService';
 
 export async function GET() {
   return NextResponse.json({
-    sabhas: sabhaService.listSabhas(),
+    sabhas: await sabhaService.listSabhas(),
   });
 }
 
@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { slug?: string; bundle?: unknown };
     const rawBundle = body.bundle ?? body;
     const slugHint = typeof body.slug === 'string' ? body.slug : 'purushartha-alignment-r1';
-    const result = sabhaService.ingestBundle(slugHint, rawBundle);
+    const result = await sabhaService.ingestBundle(slugHint, rawBundle);
     return NextResponse.json(result, { status: result.valid ? 200 : 400 });
   } catch (err) {
     return NextResponse.json(

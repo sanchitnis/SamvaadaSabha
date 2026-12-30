@@ -26,8 +26,8 @@ describe('Deliberative Brief Compiler & SabhaService — Sprint 2 (ST-203, ST-30
     expect(md).toContain('Pramāṇa Citation Manifest');
   });
 
-  it('enforces Purvapaksha gate and Sensitive-Sabha quarantine in SabhaService', () => {
-    expect(() =>
+  it('enforces Purvapaksha gate and Sensitive-Sabha quarantine in SabhaService', async () => {
+    await expect(
       sabhaService.contestClaim('purushartha-alignment-r1', {
         targetNodeId: 'A-000-claim',
         purvapakshaSummary: 'Strongest view',
@@ -37,9 +37,9 @@ describe('Deliberative Brief Compiler & SabhaService — Sprint 2 (ST-203, ST-30
         actorId: 'tester-1',
         actorTier: 'Verified',
       }),
-    ).toThrowError(/Purvapaksha First gate/i);
+    ).rejects.toThrowError(/Purvapaksha First gate/i);
 
-    const quarantined = sabhaService.contestClaim('ai-audit-whistleblower-protections', {
+    const quarantined = await sabhaService.contestClaim('ai-audit-whistleblower-protections', {
       targetNodeId: 'whistle-claim-1',
       purvapakshaSummary: 'External auditors require legal protection before disclosure.',
       steelmanConfirmed: true,

@@ -3,7 +3,7 @@ import { getNeonDb } from '@/db/client';
 import { sabhaService } from '@/services/sabhaService';
 
 export async function GET() {
-  const sabhas = sabhaService.listSabhas();
+  const sabhas = await sabhaService.listSabhas();
   return NextResponse.json({
     status: 'ok',
     storage: getNeonDb() ? 'neon-postgres' : 'memory-seed',

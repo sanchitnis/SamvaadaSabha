@@ -42,7 +42,7 @@ export async function POST(
         : {}),
     };
 
-    const result = sabhaService.contestClaim(slug, input);
+    const result = await sabhaService.contestClaim(slug, input);
     return NextResponse.json(result, { status: 201 });
   } catch (err) {
     if (err instanceof EpistemicDomainError) {

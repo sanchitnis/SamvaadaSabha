@@ -21,9 +21,9 @@
 * **ADR-005:** Complementary two-repo bridge with `purushartha-alignment`, `V0`–`V6` gates, `Madhyastha` + `Source Verifier` roles, and `Anirṇīta` / `Siddhānta-with-Dissent` outcomes.
 
 ## Current State
-* **Release Target:** `R0.1 Prototype` (**Sprints 1, 2, and 3** implemented and passing `typecheck`, 14 Vitest specs, seed/memory checks, and `next build`).
-* **Hosting Decision (`ADR-004`):** Accepted **Vercel** (`sanjay.chitnis@gmail.com`) + **Neon Postgres**. App runs locally with zero-config seed fallback and connects to Neon as soon as `DATABASE_URL` is configured.
-* **Next:** Connect Neon `DATABASE_URL` (`npm run db:push && npm run db:seed`), deploy to Vercel (`sanjay.chitnis@gmail.com`), and start **Sprint 4** (OIDC + epoch-bound scoped anonymity tokens + Learner Practice Sandbox).
+* **Release Target:** `R0.1 Prototype` (**Sprints 1, 2, and 3** implemented; Neon Postgres schema of 15 tables + `pg_trgm` pushed to `hidden-wave-02983497`).
+* **Hosting Decision (`ADR-004`):** Accepted **Vercel** (`sanjay.chitnis@gmail.com`, project `samvaadasabha` / `prj_avoNLk5wtV8NKo9E0KLcEsWre4zr`) + **Neon Postgres** (`hidden-wave-02983497`, branch `production`).
+* **Next:** Push to GitHub `main` (auto-deploys to Vercel), add `DATABASE_URL` in Vercel Env Vars (app runs in seed fallback until set, and auto-seeds Neon on first request once set), then start **Sprint 4**.
 
 ## Next
 1. Human PO confirmation on `ADR-004` stack to kick off `ST-101`–`ST-103`, `ST-201`, and `CI-01` in disjoint parallel lanes.

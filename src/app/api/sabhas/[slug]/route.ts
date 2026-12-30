@@ -6,7 +6,7 @@ export async function GET(
   context: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await context.params;
-  const data = sabhaService.getSabha(slug);
+  const data = await sabhaService.getSabha(slug);
   if (!data) {
     return NextResponse.json({ error: `Sabha "${slug}" not found.` }, { status: 404 });
   }
