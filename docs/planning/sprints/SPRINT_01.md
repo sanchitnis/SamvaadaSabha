@@ -1,9 +1,9 @@
 # Sprint 01 Plan & Tracking (`SPRINT_01.md`)
 
-**Sprint Goal:** Establish the core Canonical DAG Engine, Living Epistemic State Machine, `Samvaada Bundle` schema, and foundational CI/adversarial test harness so all higher layers build on verified epistemic invariants.
+**Sprint Goal:** Establish the core Canonical DAG Engine, Living Epistemic State Machine, `Samvaada Bundle` schema, and foundational CI/adversarial test harness so all higher layers build on verified epistemic invariants (`RELEASE_PLAN.md` → `R0.1 Prototype`).
 
-**Duration:** 1–2 Weeks (Agentic Micro-Sprint Cadence)  
-**Backlog Scope:** `ST-101`, `ST-102`, `ST-103`, `ST-201` (from [PRODUCT_BACKLOG.md](../PRODUCT_BACKLOG.md))
+**Target:** Release 0.1 Prototype — Sprint 1 (capability-gated, AI-accelerated)  
+**Backlog Scope:** `ST-101`, `ST-102`, `ST-103`, `ST-201`, `CI-01` (from [PRODUCT_BACKLOG.md](../PRODUCT_BACKLOG.md))
 
 ---
 
@@ -13,11 +13,11 @@
 
 | Story | Task Packet | Assigned Agent Role | Review Gate | Claimed By (Model / Branch) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ST-101** | Implement `src/domain/` DAG model + incremental cycle detection + unit tests | Domain Graph Agent | Epistemic Reviewer (`V2`/`V4`) + PO | — | `Ready` |
-| **ST-102** | Implement Living Epistemic State Machine + transition guards (`Purvapaksha` gate) | Domain Graph Agent (Branch 2) | Epistemic Reviewer + Human Advisor (`V5`) | — | `Ready` |
-| **ST-103** | Enforce `Evidence` / `Inference` / `Value` contest edge rules & tests | QA / Domain Agent | Cross-Agent Reviewer (`CL-PR`) | — | `Ready` |
-| **ST-201** | Define `Samvaada Bundle` Markdown/YAML & JSON-LD schema + validator + seed bundle from `purushartha-alignment` Round 1 (`SAMVAADA_BUNDLE_BRIDGE.md`) | Ingestion Agent | Architecture Agent + Madhyastha (`V3`) + PO | — | `Ready` |
-| **CI-01** | Set up automated test runner + `memory/` link/frontmatter check + adversarial `RT-NN` cycle tests | DevOps / QA Agent | Security & Architecture Agent (`V4`) | — | `Ready` |
+| **ST-101** | Implement `src/domain/` DAG model + incremental cycle detection + unit tests | Domain Graph Agent | Epistemic Reviewer (`V2`/`V4`) + PO | Gemini Hydrogen (High) / `main` | `Implemented (Tier 2 Pending)` |
+| **ST-102** | Implement Living Epistemic State Machine + transition guards (`Purvapaksha` gate) | Domain Graph Agent (Branch 2) | Epistemic Reviewer + Human Advisor (`V5`) | Gemini Hydrogen (High) / `main` | `Implemented (Tier 2 Pending)` |
+| **ST-103** | Enforce `Evidence` / `Inference` / `Value` contest edge rules & tests | QA / Domain Agent | Cross-Agent Reviewer (`CL-PR`) | Gemini Hydrogen (High) / `main` | `Implemented (Tier 2 Pending)` |
+| **ST-201** | Define `Samvaada Bundle` Markdown/YAML & JSON-LD schema + validator + seed bundle from `purushartha-alignment` Round 1 (`SAMVAADA_BUNDLE_BRIDGE.md`) | Ingestion Agent | Architecture Agent + Madhyastha (`V3`) + PO | Gemini Hydrogen (High) / `main` | `Implemented (Tier 2 Pending)` |
+| **CI-01** | Set up automated test runner + `memory/` link/frontmatter check + adversarial `RT-NN` cycle tests | DevOps / QA Agent | Security & Architecture Agent (`V4`) | Gemini Hydrogen (High) / `main` | `Implemented (Tier 2 Pending)` |
 
 ---
 
@@ -33,4 +33,5 @@
 > Format: `YYYY-MM-DD | Agent/Platform | Task | Branch/PR | Summary & Handoff Notes`
 
 * `2026-12-30 | Coordinator (Antigravity) | Sprint-00 Bootstrap | main | Created INTENT, SPEC, ARCHITECTURE, UI/UX, TEST_PLAN, PRIOR_WORK, REVIEW_MECHANISM, AGENTIC_SCRUM, and Obsidian memory vault.`
-* `2026-12-30 | Coordinator (Antigravity / Gemini Hydrogen) | Cross-Repo Governance & Seed Bridge | main (uncommitted) | Added ADR-005, SAMVAADA_BUNDLE_BRIDGE.md, VALIDATION_GATES_AND_CHECKLISTS.md, CONTEXT.md; integrated Madhyastha/V0-V6 gates and purushartha-alignment Round 1 as Checkpoint B seed Sabha.`
+* `2026-12-30 | Coordinator (Antigravity / Gemini Hydrogen) | Cross-Repo Governance & Seed Bridge | main | Added ADR-005, SAMVAADA_BUNDLE_BRIDGE.md, VALIDATION_GATES_AND_CHECKLISTS.md, CONTEXT.md; integrated Madhyastha/V0-V6 gates and purushartha-alignment Round 1 as Checkpoint B seed Sabha.`
+* `2026-12-30 | Builder (Antigravity / Gemini Hydrogen) | Sprint 1 Execution (ST-101, ST-102, ST-103, ST-201, CI-01) | main | Defined DATA_MODEL.md and RELEASE_PLAN.md; implemented pure TS DAG, Living State Machine, 3-Divergence rules, Zod Samvaada Bundle validator, purushartha-alignment Round 1 seed bundle, CI workflow, and unit/adversarial tests. Ready for Tier 2 Cross-Agent Review.`

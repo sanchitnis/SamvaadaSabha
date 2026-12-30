@@ -21,8 +21,9 @@
 * **ADR-005:** Complementary two-repo bridge with `purushartha-alignment`, `V0`–`V6` gates, `Madhyastha` + `Source Verifier` roles, and `Anirṇīta` / `Siddhānta-with-Dissent` outcomes.
 
 ## Current State
-* **Sprint:** `SPRINT_01` (Documentation & Foundation Architecture complete; `src/` implementation ready to begin).
-* **Ready Task Packets:** `ST-101` (DAG domain model), `ST-102` (Living State Machine), `ST-103` (3-divergence edges), `ST-201` (`Samvaada Bundle` schema + `purushartha-alignment` seed bundle), `CI-01` (test runner + `RT-NN` adversarial checks).
+* **Release Target:** `R0.1 Prototype` (**Sprints 1, 2, and 3** implemented and passing `typecheck`, 14 Vitest specs, seed/memory checks, and `next build`).
+* **Hosting Decision (`ADR-004`):** Accepted **Vercel** (`sanjay.chitnis@gmail.com`) + **Neon Postgres**. App runs locally with zero-config seed fallback and connects to Neon as soon as `DATABASE_URL` is configured.
+* **Next:** Connect Neon `DATABASE_URL` (`npm run db:push && npm run db:seed`), deploy to Vercel (`sanjay.chitnis@gmail.com`), and start **Sprint 4** (OIDC + epoch-bound scoped anonymity tokens + Learner Practice Sandbox).
 
 ## Next
 1. Human PO confirmation on `ADR-004` stack to kick off `ST-101`–`ST-103`, `ST-201`, and `CI-01` in disjoint parallel lanes.

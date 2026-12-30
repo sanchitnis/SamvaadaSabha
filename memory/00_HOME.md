@@ -42,4 +42,4 @@ updated: 2026-12-30
 * [[Sprint-01-Context]] — Current focus, open questions, and constraints for Sprint 01.
 
 ## 5. External Repo Anchors
-* [INTENT.md](../INTENT.md) | [AGENTS.md](../AGENTS.md) | [SPEC.md](../docs/spec/SPEC.md) | [ARCHITECTURE.md](../docs/architecture/ARCHITECTURE.md) | [PRIOR_WORK.md](../docs/references/PRIOR_WORK.md) | [AGENTIC_SCRUM.md](../docs/planning/AGENTIC_SCRUM.md)
+* [INTENT.md](../INTENT.md) | [AGENTS.md](../AGENTS.md) | [SPEC.md](../docs/spec/SPEC.md) | [ARCHITECTURE.md](../docs/architecture/ARCHITECTURE.md) | [DATA_MODEL.md](../docs/architecture/DATA_MODEL.md) | [RELEASE_PLAN.md](../docs/planning/RELEASE_PLAN.md) | [PRIOR_WORK.md](../docs/references/PRIOR_WORK.md) | [AGENTIC_SCRUM.md](../docs/planning/AGENTIC_SCRUM.md)

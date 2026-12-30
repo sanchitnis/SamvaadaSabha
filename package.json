@@ -1,0 +1,43 @@
+{
+  "name": "samvaada-sabha",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SamvaadaSabha canonical epistemic DAG engine, Samvaada Bundle validator, and Calm Deliberation commons",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:seed": "tsx scripts/validate-seed.ts",
+    "check:memory": "tsx scripts/check-memory-links.ts",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx scripts/seed-neon.ts"
+  },
+  "dependencies": {
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
+    "@neondatabase/serverless": "^1.0.0",
+    "drizzle-orm": "^0.41.0",
+    "lucide-react": "^0.484.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.15",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "drizzle-kit": "^0.30.6",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.0.15",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

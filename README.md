@@ -16,11 +16,13 @@
 | [docs/spec/SPEC.md](./docs/spec/SPEC.md) | Canonical DAG node/edge model, living epistemic states, roles, and ingestion workflows |
 | [docs/spec/SAMVAADA_BUNDLE_BRIDGE.md](./docs/spec/SAMVAADA_BUNDLE_BRIDGE.md) | Mapping between `Samvaada Bundle` (`ST-201`) and Use Case #1 (`purushartha-alignment`) |
 | [docs/architecture/ARCHITECTURE.md](./docs/architecture/ARCHITECTURE.md) | System subsystems, BYO-AI boundary, scoped anonymity, and planned `src/`/`tests/` layout |
+| [docs/architecture/DATA_MODEL.md](./docs/architecture/DATA_MODEL.md) | Canonical relational & domain data model for ongoing *Samvāda* debates and rounds |
 | [docs/design/UI_UX_GUIDELINES.md](./docs/design/UI_UX_GUIDELINES.md) | *Calm Deliberation* UI system, dual-layer terminology, accessibility, and learner UX |
 | [docs/testing/TEST_PLAN.md](./docs/testing/TEST_PLAN.md) | Unit, integration, adversarial anti-hijacking, accessibility, and agent CI verification gates |
 | [docs/references/PRIOR_WORK.md](./docs/references/PRIOR_WORK.md) | Philosophical foundations, argumentation models, and comparison with prior platforms |
 | [docs/governance/REVIEW_MECHANISM.md](./docs/governance/REVIEW_MECHANISM.md) | Continuous 3-tier review protocol: Automated CI + Cross-Agent Review + Human Experts |
 | [docs/governance/VALIDATION_GATES_AND_CHECKLISTS.md](./docs/governance/VALIDATION_GATES_AND_CHECKLISTS.md) | Executable `V0`–`V6` validation gates and `CL-PR` / `CL-Madhyastha` / `CL-Scenario` checklists |
+| [docs/planning/RELEASE_PLAN.md](./docs/planning/RELEASE_PLAN.md) | Prototype-first release roadmap (`R0.1` → `R0.2` → `R1.0`) broken into Sprints 1–7 |
 | [docs/planning/AGENTIC_SCRUM.md](./docs/planning/AGENTIC_SCRUM.md) | SCRUM adapted for multi-agent, multi-platform AI-native development |
 | [docs/planning/PRODUCT_BACKLOG.md](./docs/planning/PRODUCT_BACKLOG.md) | Prioritized epics and stories (`EP-01` through `EP-06`) |
 | [docs/planning/sprints/SPRINT_01.md](./docs/planning/sprints/SPRINT_01.md) | Active Sprint 01 parallel lanes, human checkpoints, and async agent log |
