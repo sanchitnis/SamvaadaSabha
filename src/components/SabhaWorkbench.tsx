@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
+  ArrowLeft,
   BookOpen,
-  CheckCircle2,
   ClipboardCopy,
+  CheckCircle2,
   Download,
   FileText,
   GitBranch,
@@ -230,6 +232,25 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Header & Calm Brand Banner */}
       <header className="mb-6 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#16325c] hover:text-[#108a80]"
+          >
+            <img
+              src="/logo-mark-sm.png"
+              alt="SamvaadaSabha mark"
+              width={26}
+              height={26}
+              className="h-6 w-6 object-contain"
+            />
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Home Overview (sabha.bossofai.org)</span>
+          </Link>
+          <span className="text-[11px] italic text-stone-500">
+            Exploring the truth together — not winning individual arguments
+          </span>
+        </div>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">

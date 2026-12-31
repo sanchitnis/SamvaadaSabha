@@ -15,3 +15,9 @@
 | **ST-402** | Dual-Layer Terminology Switcher (`Dual View` \| `Plain Language` \| `Classic Nyaya`) + inline glossary drawer | Calm-UX Frontend Engineer | `Implemented (Tier 2 Pending)` |
 | **ST-403** | "Contest This Claim" modal/drawer with mandatory *Purvapaksha* (Steelman) First gate + "Copy Structured Prompt for Your AI Chatbot" + Bundle Import preview | Calm-UX Frontend Engineer | `Implemented (Tier 2 Pending)` |
 | **OPS-01** | `vercel.json`, `.env.example`, and Neon migration/seed runner for one-command deployment | DevOps Engineer | `Implemented (Tier 2 Pending)` |
+
+---
+
+## 2. Async Agent Log
+
+* `2026-12-31 | Antigravity (Gemini Hydrogen) | Homepage Redesign & Logo Assets | main | Redesigned / front page with 1-3 min pictorial visual comparison, 4-step Vada loop, 2 flagship showcases, 4-category/14-topic status matrix, LessWrong epistemic toolkit, /sabhas/[slug] workbench route, and optimized public/logo-*.png variants.`
