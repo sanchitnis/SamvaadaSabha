@@ -115,8 +115,7 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'Can a dharma-first, moksha-oriented purushartha architecture serve as a coherent, corrigible value specification for superintelligent agent swarms?',
     cruxQuestion:
       'Does strict lexical priority fail under catastrophe edge cases unless modeled with scoped emergency exceptions (utsarga-apavāda)?',
-    status: 'deep-flagship',
-    secondaryStatuses: ['contested'],
+    status: 'contested',
     divergenceFocus: 'Inference',
     sabhaSlug: 'purushartha-alignment-r1',
   },
@@ -128,9 +127,8 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
     framingQuestion:
       'For rapid 2035 grid decarbonization, should public capital prioritize firm SMR nuclear capacity or LFP/long-duration storage overbuild?',
     cruxQuestion:
-      'Will 100-hour iron-air storage cross below $20/kWh installed before SMR fleets achieve repeatable sub-5-year construction?',
-    status: 'provisional-siddhanta',
-    secondaryStatuses: ['steelman-verified'],
+      'How cheap must long-duration storage get before firm power stops being needed, and will it get there in time?',
+    status: 'contested',
     divergenceFocus: 'Evidence',
     sabhaSlug: 'grid-baseload-storage-vs-nuclear',
   },
@@ -222,7 +220,6 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
     cruxQuestion:
       'Does formal verification tooling scale fast enough to bound subtle architectural regressions in long-horizon PRs?',
     status: 'forecast',
-    secondaryStatuses: ['placeholder'],
     divergenceFocus: 'Inference',
     targetResolution: '2028-12-31',
   },
@@ -236,7 +233,6 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
     cruxQuestion:
       'Do iron-air round-trip efficiency losses (~40–45%) get offset by cheap surplus solar curtailment hours?',
     status: 'forecast',
-    secondaryStatuses: ['placeholder'],
     divergenceFocus: 'Evidence',
     targetResolution: '2030-01-01',
   },
@@ -250,7 +246,6 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
     cruxQuestion:
       'Do transshipment hubs in ASEAN and Latin America neutralize direct tariff decoupling?',
     status: 'forecast',
-    secondaryStatuses: ['placeholder'],
     divergenceFocus: 'Evidence',
     targetResolution: '2029-12-31',
   },
@@ -326,7 +321,7 @@ export function buildFlagshipShowcases(
   return [
     {
       slug: 'purushartha-alignment-r1',
-      slotLabel: 'Flagship #1 · Deep Build Active',
+      slotLabel: 'Sample 1 · from a research draft',
       isPlaceholderExpansion: false,
       title:
         r1Summary?.title ??
@@ -337,48 +332,24 @@ export function buildFlagshipShowcases(
         r1Summary?.framingQuestion ??
         'Can a dharma-first, moksha-oriented purushartha architecture serve as a coherent, corrigible value specification for superintelligent agent swarms?',
       doubleCrux:
-        'Can strict lexical dharma > artha > kama ordering survive catastrophe edge cases without classical Nyāya-Mīmāṃsā scoped exceptions (utsarga-apavāda)?',
-      statusBadge: 'deep-flagship',
+        'Can a strict dharma → artha → kāma order handle an emergency where keeping one duty causes a catastrophe, or does it need stated exceptions?',
+      statusBadge: 'contested',
       sensitivityTier: r1Summary?.sensitivityTier ?? 'Standard',
       nodeCount: r1Summary?.nodeCount ?? r1Nodes.length,
       edgeCount: r1Summary?.edgeCount ?? r1Edges.length,
-      sourceCount: r1Detail?.sourceCount ?? 7,
+      sourceCount: r1Detail?.sourceCount ?? 0,
       steelmanCount: r1Nodes.filter((n) => n.steelmanVerified).length,
       divergenceCounts: buildDivergenceCounts(r1Edges),
       previewNodes: [
-        {
-          id: 'A-000',
-          label: 'Lexical Dharma → Artha → Kāma',
-          role: 'Claim',
-        },
-        {
-          id: 'Kautilya',
-          label: 'Kauṭilya: Artha Causal Floor',
-          role: 'Purvapaksha',
-          axis: 'Value',
-        },
-        {
-          id: 'Apavada',
-          label: 'Utsarga-Apavāda Exception Logic',
-          role: 'Reasoning',
-          axis: 'Inference',
-        },
-        {
-          id: 'Wu2025',
-          label: 'Multi-Agent Vāda Evidence',
-          role: 'Evidence',
-          axis: 'Evidence',
-        },
+        { id: 'root', label: 'Order values: dharma, then artha, then kāma', role: 'Claim' },
+        { id: 'kautilya', label: 'Kauṭilya: artha comes first', role: 'Purvapaksha', axis: 'Value' },
+        { id: 'apavada', label: 'Emergencies need exceptions', role: 'Reasoning', axis: 'Inference' },
       ],
-      previewEdges: [
-        { from: 'Kautilya', to: 'A-000', kind: 'Value' },
-        { from: 'Apavada', to: 'A-000', kind: 'Inference' },
-        { from: 'Wu2025', to: 'A-000', kind: 'Evidence' },
-      ],
+      previewEdges: [],
     },
     {
       slug: 'grid-baseload-storage-vs-nuclear',
-      slotLabel: 'Flagship #2 · Deep Build Placeholder',
+      slotLabel: 'Sample 2 · short starter',
       isPlaceholderExpansion: true,
       title:
         gridSummary?.title ??
@@ -389,45 +360,20 @@ export function buildFlagshipShowcases(
         gridSummary?.framingQuestion ??
         'For rapid 2035 grid decarbonization, should public capital prioritize firm SMR nuclear capacity or LFP/long-duration storage overbuild?',
       doubleCrux:
-        'Will 100-hour iron-air storage reach <$20/kWh installed before SMR deployments eliminate schedule-overrun premiums?',
-      statusBadge: 'provisional-siddhanta',
+        'How cheap must long-duration storage get before firm power stops being needed, and will it get there in time?',
+      statusBadge: 'contested',
       sensitivityTier: gridSummary?.sensitivityTier ?? 'Standard',
       nodeCount: gridSummary?.nodeCount ?? gridNodes.length,
       edgeCount: gridSummary?.edgeCount ?? gridEdges.length,
-      sourceCount: gridDetail?.sourceCount ?? 2,
+      sourceCount: gridDetail?.sourceCount ?? 0,
       steelmanCount: gridNodes.filter((n) => n.steelmanVerified).length,
       divergenceCounts: buildDivergenceCounts(gridEdges),
       previewNodes: [
-        {
-          id: 'Firm',
-          label: 'Firm Clean Baseload (>80% RE)',
-          role: 'Claim',
-          steelmanVerified: true,
-        },
-        {
-          id: 'Storage',
-          label: 'Solar + 8h LFP + Transmission',
-          role: 'Purvapaksha',
-          axis: 'Evidence',
-          steelmanVerified: true,
-        },
-        {
-          id: 'Urgency',
-          label: '2030 Carbon vs. 2040 Cost',
-          role: 'AssumptionValue',
-          axis: 'Value',
-        },
-        {
-          id: 'Synth',
-          label: 'Siddhānta w/ Dissent Draft',
-          role: 'Synthesis',
-        },
+        { id: 'root', label: 'Some firm power lowers zero-carbon cost', role: 'Claim' },
+        { id: 'storage', label: 'Cheap storage can replace it', role: 'Purvapaksha', axis: 'Evidence' },
+        { id: 'urgency', label: 'Cutting sooner matters more', role: 'AssumptionValue', axis: 'Value' },
       ],
-      previewEdges: [
-        { from: 'Storage', to: 'Firm', kind: 'Evidence' },
-        { from: 'Urgency', to: 'Firm', kind: 'Value' },
-        { from: 'Firm', to: 'Synth', kind: 'Synthesis' },
-      ],
+      previewEdges: [],
     },
   ];
 }

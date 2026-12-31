@@ -49,6 +49,7 @@ export interface SabhaDetailPayload {
     human_steward: string;
   };
   sources: BundleSource[];
+  citationsByNode: Record<string, string[]>;
   nodes: SabhaNode[];
   edges: SabhaEdge[];
   brief: DeliberativeBrief;
@@ -62,6 +63,13 @@ interface Props {
 }
 
 type ZoomLevel = 'overview' | 'graph' | 'inspector';
+
+const SOURCE_STATUS_LABEL: Record<BundleSource['status'], string> = {
+  VERIFIED: 'Checked',
+  EXISTS: 'Exists, claim not checked',
+  MISMATCH: 'Does not support the claim',
+  UNVERIFIED: 'Not checked',
+};
 
 const DIVERGENCE_STYLE: Record<
   DivergenceAxis,
@@ -113,6 +121,11 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
     () => detail.nodes.find((n) => n.id === selectedNodeId) ?? detail.nodes[0],
     [detail.nodes, selectedNodeId],
   );
+
+  const citedSources = useMemo(() => {
+    const keys = new Set(detail.citationsByNode[selectedNode?.id ?? ''] ?? []);
+    return detail.sources.filter((s) => keys.has(s.key));
+  }, [detail.citationsByNode, detail.sources, selectedNode?.id]);
 
   const livePreviewValidation = useMemo(() => {
     if (!bundleDraftText.trim()) return null;
@@ -245,7 +258,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
               className="h-6 w-6 object-contain"
             />
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Home Overview (sabha.bossofai.org)</span>
+            <span>Back to home</span>
           </Link>
           <span className="text-[11px] italic text-stone-500">
             Exploring the truth together — not winning individual arguments
@@ -258,7 +271,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
                 SamvaadaSabha · संवाद सभा
               </span>
               <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700">
-                Storage: {detail.storageBackend === 'neon-postgres' ? 'Neon Postgres' : 'Local Seed Mode'}
+                Sample debate · written with AI help · not expert-reviewed
               </span>
               {detail.sabha.sensitivity_tier === 'Sensitive' && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-900">
@@ -384,9 +397,9 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
         <div className="inline-flex rounded-xl border border-stone-200 bg-white p-1 shadow-xs">
           {(
             [
-              ['overview', 'Zoom 1 · Divergence Overview'],
-              ['graph', 'Zoom 2 · Argument Graph & Outline'],
-              ['inspector', 'Zoom 3 · Node & Pramāṇa Inspector'],
+              ['overview', '1 · Where they disagree'],
+              ['graph', '2 · All claims and links'],
+              ['inspector', '3 · One claim: sources and challenge'],
             ] as const
           ).map(([tab, label]) => (
             <button
@@ -652,7 +665,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
           {/* Accessible Keyboard Outline Fallback (WCAG 2.2 AA) */}
           <aside className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
             <h2 className="text-sm font-semibold text-stone-900">
-              Accessible Edge Outline (Screen-Reader / Keyboard Tree)
+              All links, as a list
             </h2>
             <ul className="mt-3 space-y-2 text-xs">
               {detail.edges.map((edge) => (
@@ -736,16 +749,35 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
             {/* Pramana Citations */}
             <div>
               <h3 className="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold text-stone-900">
-                <BookOpen className="h-3.5 w-3.5" /> {formatTerm('pramana', termMode)} Manifest
+                <BookOpen className="h-3.5 w-3.5" /> {formatTerm('pramana', termMode)} cited for this point
               </h3>
               <ul className="space-y-1.5 text-xs">
-                {detail.sources.map((src) => (
+                {citedSources.length === 0 && (
+                  <li className="text-stone-500">No source cited yet.</li>
+                )}
+                {citedSources.map((src) => (
                   <li key={src.key} className="rounded border border-stone-200 bg-stone-50 px-3 py-2">
                     <span className="font-semibold text-stone-900">{src.key}</span>{' '}
                     <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-medium text-stone-700">
-                      {src.status}
+                      {SOURCE_STATUS_LABEL[src.status]}
                     </span>{' '}
-                    — {src.citation}
+                    —{' '}
+                    {src.uri_or_doi ? (
+                      <a
+                        href={
+                          src.uri_or_doi.startsWith('https://')
+                            ? src.uri_or_doi
+                            : `https://doi.org/${src.uri_or_doi}`
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline"
+                      >
+                        {src.citation}
+                      </a>
+                    ) : (
+                      src.citation
+                    )}
                   </li>
                 ))}
               </ul>
@@ -836,7 +868,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
                   }
                   className="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-stone-900"
                 >
-                  <option value="Verified">Verified Contributor</option>
+                  <option value="Verified">Named contributor (not checked yet)</option>
                   <option value="ScopedAnonymous">
                     Scoped Anonymous (Sensitive Sabhas Only)
                   </option>

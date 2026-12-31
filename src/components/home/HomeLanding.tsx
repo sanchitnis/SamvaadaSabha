@@ -9,7 +9,8 @@ import { HeroComparisonVisual } from './HeroComparisonVisual';
 import { DeliberationLoopVisual } from './DeliberationLoopVisual';
 import { FlagshipShowcase } from './FlagshipShowcase';
 import { CategoryTopicMatrix } from './CategoryTopicMatrix';
-import { LessWrongToolkitAndRoles } from './LessWrongToolkitAndRoles';
+import { WorksToday } from './WorksToday';
+import { SiteFooter } from './SiteFooter';
 
 interface HomeLandingProps {
   liveSabhas: SabhaSummaryItem[];
@@ -34,10 +35,11 @@ export function HomeLanding({ liveSabhas, flagships }: HomeLandingProps) {
           liveSabhaCount={liveSabhas.length}
           totalTopicsCount={CATALOG_TOPICS.length}
         />
+        <WorksToday primarySabhaSlug={primarySlug} />
         <DeliberationLoopVisual termMode={termMode} />
         <FlagshipShowcase termMode={termMode} flagships={flagships} />
         <CategoryTopicMatrix liveSabhas={liveSabhas} />
-        <LessWrongToolkitAndRoles termMode={termMode} primarySabhaSlug={primarySlug} />
+        <SiteFooter primarySabhaSlug={primarySlug} />
       </main>
     </div>
   );

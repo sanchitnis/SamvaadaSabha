@@ -14,7 +14,8 @@
     "validate:seed": "tsx scripts/validate-seed.ts",
     "check:memory": "tsx scripts/check-memory-links.ts",
     "db:push": "drizzle-kit push",
-    "db:seed": "tsx scripts/seed-neon.ts"
+    "db:seed": "tsx scripts/seed-neon.ts",
+    "db:sync-seed": "tsx scripts/sync-seed-content.ts"
   },
   "dependencies": {
     "@neon/config": "^1.20.2",

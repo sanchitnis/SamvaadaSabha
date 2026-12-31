@@ -23,16 +23,16 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
     {
       num: '01',
       title: dualTerm(termMode, 'Frame the Question', 'Saṃśaya'),
-      subtitle: 'One canonical topic node',
-      body: 'Every distinct claim lives once in an acyclic graph—restating an argument strengthens the canonical node instead of spawning reply #47.',
+      subtitle: 'One node per claim',
+      body: 'A debate is a graph of claims with no loops. Imported arguments that look like existing ones are flagged.',
       Icon: HelpCircle,
       accent: 'border-[#16325c] text-[#16325c] bg-slate-50',
     },
     {
       num: '02',
-      title: dualTerm(termMode, 'Pass the Steelman Gate', 'Pūrvapakṣa'),
-      subtitle: 'Rapoport’s Rule enforced',
-      body: 'Before contesting a claim, contributors summarize the opposing view at its strongest and confirm they are addressing that version.',
+      title: dualTerm(termMode, 'State the Other View', 'Pūrvapakṣa'),
+      subtitle: 'Restate, then object',
+      body: 'Before objecting, you write the claim at its strongest and tick that this is what you are answering. No one checks it yet.',
       Icon: ShieldCheck,
       accent: 'border-[#cd760e] text-amber-900 bg-amber-50/60',
     },
@@ -40,7 +40,7 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
       num: '03',
       title: 'Split the Divergence Axis',
       subtitle: 'Facts ≠ Logic ≠ Values',
-      body: 'Disagreements never collapse into one bucket: Evidence (solid), Reasoning (dashed), and Values (double) stay visually distinct.',
+      body: 'Each objection is marked as about evidence, reasoning or values, with a different border for each.',
       Icon: GitBranch,
       accent: 'border-[#108a80] text-teal-950 bg-teal-50/50',
     },
@@ -48,7 +48,7 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
       num: '04',
       title: dualTerm(termMode, 'Living Synthesis & Brief', 'Siddhānta'),
       subtitle: 'Revisable, never locked',
-      body: 'Agreed ground and preserved dissent compile into neutral Deliberative Briefs (.md / JSON-LD) that update when new evidence arrives.',
+      body: 'The current map exports as a brief (.md or JSON-LD). Syntheses are written by hand for now.',
       Icon: FileDown,
       accent: 'border-emerald-700 text-emerald-950 bg-emerald-50/50',
     },
@@ -63,15 +63,14 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#108a80]">
-              How It Works in 60 Seconds
+              How it works
             </span>
             <h2 className="mt-1 font-serif text-2xl font-bold text-[#16325c]">
               The 4-Step {dualTerm(termMode, 'Truth-Seeking', 'Vāda')} Loop
             </h2>
           </div>
           <p className="max-w-md text-xs text-stone-600">
-            Designed around classical <em>Nyāya</em> inquiry and modern LessWrong / Discourse Graph
-            epistemics—accessible in plain English or classical dual view.
+            Modelled on the classical <em>Nyāya</em> method of debate, with plain-English labels throughout.
           </p>
         </div>
 
@@ -135,7 +134,7 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
 
           <div className="rounded-xl border border-teal-200 bg-teal-50/40 p-4 lg:col-span-6">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wide text-[#16325c]">
-              <span>Zero-Token BYO-AI Workflow (Human-Stewarded)</span>
+              <span>Zero-Token BYO-AI Workflow (Your Own AI)</span>
               <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#108a80]">
                 $0 Platform AI Spend
               </span>
@@ -148,12 +147,12 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
               <span className="font-bold text-stone-400">→</span>
               <div className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-2 font-medium text-stone-800">
                 <CheckSquare className="h-3.5 w-3.5 text-[#16325c]" />
-                2. Deterministic Cycle &amp; Citation Check
+                2. Loop &amp; Duplicate Check
               </div>
               <span className="font-bold text-stone-400">→</span>
               <div className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-2 font-medium text-stone-800">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#cd760e]" />
-                3. Human Steward Publishes
+                3. Add to the Debate
               </div>
             </div>
           </div>
