@@ -50,7 +50,7 @@ function MiniDagGraphic({ item }: { item: FlagshipShowcaseItem }) {
             <g key={child.id}>
               <line x1={cx} y1="92" x2={210} y2="46" stroke={color} strokeWidth="1.8" />
               <rect x={cx - 66} y="92" width="132" height="46" rx="7" fill="#fff" stroke={color} strokeWidth="2" />
-              <text x={cx} y="111" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#1c1917">
+              <text x={cx} y="111" textAnchor="middle" fontSize="8.2" fontWeight="700" fill="#1c1917">
                 {child.label}
               </text>
               <text x={cx} y="126" textAnchor="middle" fontSize="7.8" fontWeight="600" fill={color}>
@@ -119,8 +119,9 @@ export function FlagshipShowcase({ termMode, flagships }: FlagshipShowcaseProps)
           </h2>
         </div>
         <p className="max-w-lg text-xs text-stone-600">
-          Short starting maps written by the project team with AI help. No outside expert has
-          reviewed them, and none is settled. Tell us what is wrong or missing.
+          Starting maps covering multiple dimensions across 6 foundational debates, written with AI
+          help. No outside expert has reviewed them yet, and none is settled—tell us what is wrong
+          or missing.
         </p>
       </div>
 
@@ -224,6 +225,73 @@ export function FlagshipShowcase({ termMode, flagships }: FlagshipShowcaseProps)
             </div>
           </article>
         ))}
+      </div>
+
+      {/* 6 Initial Multi-Dimensional Debates Quick Strip */}
+      <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-xs sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-bold uppercase tracking-wide text-[#16325c]">
+            6 Initial Multi-Dimensional Debates (Open to Read)
+          </div>
+          <span className="text-[11px] text-stone-500">
+            Click any topic to explore its Evidence, Reasoning &amp; Value dimensions
+          </span>
+        </div>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              num: '01',
+              title: 'AI Alignment (Multi-School + Purushartha)',
+              slug: 'ai-alignment-paradigms',
+              axes: 'Empirical · Interpretability · Purushartha',
+            },
+            {
+              num: '02',
+              title: 'Sovereign AI vs. Solutions for India',
+              slug: 'india-sovereign-ai-vs-solutions',
+              axes: 'DPI Return · Compute Autonomy · Post-Training',
+            },
+            {
+              num: '03',
+              title: 'Vasudhaiva Kutumbakam / Decoupling',
+              slug: 'vasudhaiva-kutumbakam-vs-decoupling',
+              axes: 'Global Commons · Chokepoints · De-Risking',
+            },
+            {
+              num: '04',
+              title: 'Clean Grid: SMR Nuclear vs. Storage',
+              slug: 'grid-baseload-storage-vs-nuclear',
+              axes: 'Firm Capacity · Storage Curves · 2030 Urgency',
+            },
+            {
+              num: '05',
+              title: 'Heritable Gene Editing & Bioethics',
+              slug: 'heritable-gene-editing-bioethics',
+              axes: 'Somatic Safety · Beneficence · Enhancement',
+            },
+            {
+              num: '06',
+              title: 'Autonomous Warfare & Human Control',
+              slug: 'autonomous-warfare-laws',
+              axes: 'IHL Accountability · Swarm Defense · Ethics',
+            },
+          ].map((d) => (
+            <Link
+              key={d.slug}
+              href={`/sabhas/${encodeURIComponent(d.slug)}`}
+              className="group flex items-start justify-between gap-2 rounded-xl border border-stone-200 bg-[#faf8f5] p-3 transition hover:border-[#108a80] hover:bg-teal-50/30"
+            >
+              <div>
+                <div className="text-[11px] font-bold text-[#108a80]">Debate {d.num}</div>
+                <div className="mt-0.5 text-xs font-bold text-[#16325c] group-hover:text-[#108a80]">
+                  {d.title}
+                </div>
+                <div className="mt-1 text-[11px] text-stone-600">{d.axes}</div>
+              </div>
+              <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-stone-400 group-hover:text-[#108a80]" />
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

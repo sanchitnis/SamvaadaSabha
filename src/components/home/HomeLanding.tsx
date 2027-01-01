@@ -19,7 +19,7 @@ interface HomeLandingProps {
 
 export function HomeLanding({ liveSabhas, flagships }: HomeLandingProps) {
   const [termMode, setTermMode] = useState<TerminologyMode>('dual');
-  const primarySlug = liveSabhas[0]?.slug ?? 'purushartha-alignment-r1';
+  const primarySlug = liveSabhas[0]?.slug ?? 'ai-alignment-paradigms';
 
   return (
     <div className="min-h-screen bg-[#faf8f5] text-stone-900">

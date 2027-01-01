@@ -5,7 +5,7 @@ import { Check, Minus } from 'lucide-react';
 const WORKS = [
   'Read a debate as a map of claims, objections and sources',
   'See for each claim whether people dispute the evidence, the reasoning or the values, and which sources it cites',
-  'Download the current state of a debate as a brief (.md or JSON-LD)',
+  'Download the current state of a debate as a brief (.md)',
 ];
 
 const NOT_YET = [

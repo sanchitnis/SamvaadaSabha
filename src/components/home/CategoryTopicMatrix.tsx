@@ -184,6 +184,17 @@ export function CategoryTopicMatrix({ liveSabhas }: CategoryTopicMatrixProps) {
                             {topic.framingQuestion}
                           </p>
 
+                          <div className="mt-2 flex flex-wrap gap-1">
+                            {topic.dimensionsSummary.split(' · ').map((dim) => (
+                              <span
+                                key={dim}
+                                className="rounded-md border border-stone-200 bg-[#faf8f5] px-2 py-0.5 text-[10px] font-medium text-stone-700"
+                              >
+                                {dim}
+                              </span>
+                            ))}
+                          </div>
+
                           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2 text-[11px]">
                             <span className="font-medium text-stone-600">
                               Primary Divergence:{' '}
@@ -266,11 +277,11 @@ export function CategoryTopicMatrix({ liveSabhas }: CategoryTopicMatrixProps) {
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
               <span>
-                This topic is currently a structured placeholder. You can help seed it using a{' '}
-                <code>Samvaada Bundle</code> in the Workbench.
+                This topic is a proposed question. Help start it by proposing claims, sources, or
+                opposing steelmen.
               </span>
               <Link
-                href="/sabhas/purushartha-alignment-r1"
+                href="/sabhas/ai-alignment-paradigms"
                 className="inline-flex items-center gap-1 rounded-lg bg-[#16325c] px-3 py-1.5 font-semibold text-white hover:bg-[#1e4378]"
               >
                 See Live Reference Format <ArrowRight className="h-3.5 w-3.5" />

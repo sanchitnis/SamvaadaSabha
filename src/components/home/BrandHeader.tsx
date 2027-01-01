@@ -24,9 +24,9 @@ export function BrandHeader({
           <Link href="/" className="group flex items-center gap-3 focus:outline-none">
             <img
               src="/logo-horizontal.png"
-              alt="SamvaadaSabha — Exploring the truth together, not winning individual arguments"
-              width={460}
-              height={107}
+              alt="SamvaadaSabha — Exploring Truth Together"
+              width={393}
+              height={120}
               className="hidden h-12 w-auto object-contain sm:block"
             />
             <div className="flex items-center gap-2.5 sm:hidden">
@@ -38,11 +38,11 @@ export function BrandHeader({
                 className="h-10 w-10 object-contain"
               />
               <div>
-                <div className="font-serif text-base font-bold tracking-wide text-[#16325c]">
-                  SAMVAADASABHA
+                <div className="font-serif text-base font-bold tracking-tight text-[#16325c]">
+                  SamvaadaSabha
                 </div>
                 <div className="text-[11px] italic text-stone-600">
-                  Exploring the truth together
+                  Exploring Truth Together
                 </div>
               </div>
             </div>

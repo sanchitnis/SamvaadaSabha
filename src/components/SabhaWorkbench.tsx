@@ -261,7 +261,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
             <span>Back to home</span>
           </Link>
           <span className="text-[11px] italic text-stone-500">
-            Exploring the truth together — not winning individual arguments
+            Exploring Truth Together
           </span>
         </div>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -422,7 +422,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
             onClick={() => setShowImportDrawer((v) => !v)}
             className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
           >
-            <Upload className="h-3.5 w-3.5" /> Import Samvaada Bundle
+            <Upload className="h-3.5 w-3.5" /> Import Structured Brief
           </button>
           <button
             type="button"
@@ -442,7 +442,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
         <section className="mb-6 rounded-xl border border-stone-300 bg-white p-5 shadow-xs">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-stone-900">
-              Import Structured Brief (`Samvaada Bundle` YAML/Markdown or JSON-LD)
+              Import Structured Brief (Markdown / YAML)
             </h2>
             <button
               type="button"
@@ -453,8 +453,9 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
             </button>
           </div>
           <p className="mb-3 text-xs text-stone-600">
-            Paste output from your personal AI chatbot or GitHub bundle. Validation runs deterministically
-            (cycle check, trigram duplicate hints, missing-{formatTerm('pramana', termMode)} warnings) at $0 server AI cost.
+            Paste structured notes from your personal AI assistant or workspace. Submissions are
+            checked automatically for circular logic, duplicate claims, and missing{' '}
+            {formatTerm('pramana', termMode)}.
           </p>
           <form onSubmit={(e) => void handleImportBundle(e)} className="space-y-3">
             <textarea
@@ -722,8 +723,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
             {/* Zero-Token BYO-AI Prompt Bridge */}
             <div className="rounded-xl border border-stone-200 bg-stone-50 p-4">
               <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-stone-900">
-                <ClipboardCopy className="h-3.5 w-3.5" /> Copy Prompt for Your Personal AI Chatbot
-                ($0 Platform Cost)
+                <ClipboardCopy className="h-3.5 w-3.5" /> Copy Prompt for Your Personal AI Assistant
               </div>
               <div className="flex flex-wrap gap-2">
                 {(
@@ -859,7 +859,7 @@ export function SabhaWorkbench({ initialSabhas, initialDetail }: Props) {
 
               <div>
                 <label className="mb-1 block font-medium text-stone-800">
-                  Identity Mode (ADR-003)
+                  Participation Mode
                 </label>
                 <select
                   value={actorTier}

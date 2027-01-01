@@ -11,7 +11,7 @@ export function SiteFooter({ primarySabhaSlug }: { primarySabhaSlug: string }) {
           <div>
             <div className="font-serif text-sm font-bold text-[#16325c]">SamvaadaSabha · संवाद सभा</div>
             <div className="text-xs text-stone-500">
-              Exploring the truth together — not winning individual arguments.
+              Exploring Truth Together
             </div>
           </div>
         </div>

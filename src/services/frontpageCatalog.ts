@@ -24,6 +24,7 @@ export interface CatalogTopic {
   subdomain: string;
   framingQuestion: string;
   cruxQuestion: string;
+  dimensionsSummary: string;
   status: TopicStatusKind;
   secondaryStatuses?: TopicStatusKind[];
   divergenceFocus: DivergenceAxis | 'Balanced';
@@ -81,9 +82,9 @@ export const DOMAIN_CATEGORIES: DomainCategorySummary[] = [
   {
     id: 'governance',
     name: 'Governance & Public Policy',
-    nyayaLens: 'Nīti & Nyāya · Civic Trade-offs',
+    nyayaLens: 'Nīti & Nyāya · Civic & Strategic Trade-offs',
     description:
-      'Legislation, whistleblower safety, digital rights vs. security, economic policy, and global coordination.',
+      'Sovereign AI capital allocation, geoeconomic interdependence vs. decoupling, autonomous warfare, and audit channels.',
     accentHex: '#16325c',
   },
   {
@@ -107,14 +108,31 @@ export const DOMAIN_CATEGORIES: DomainCategorySummary[] = [
 export const CATALOG_TOPICS: CatalogTopic[] = [
   // 1. Science, Technology & Society
   {
+    id: 'topic-ai-alignment',
+    title: 'AI Alignment: Competing Value & Safety Architectures',
+    categoryId: 'science-tech',
+    subdomain: 'AI Governance, Work & Education',
+    framingQuestion:
+      'Which alignment paradigm—empirical preference learning, mechanistic interpretability, formal corrigibility, or ordered value constraints such as Purushartha—scales safely for agentic systems?',
+    cruxQuestion:
+      'Can iterative behavioral oversight catch latent strategic alignment-faking without white-box verification or explicit constraint hierarchies?',
+    dimensionsSummary:
+      'Constitutional AI & RLHF · Mechanistic Interpretability · Corrigibility · Purushartha Agent Swarms',
+    status: 'contested',
+    divergenceFocus: 'Balanced',
+    sabhaSlug: 'ai-alignment-paradigms',
+  },
+  {
     id: 'topic-purushartha',
-    title: 'Purushartha Alignment for Agent Swarms',
+    title: 'Purushartha Alignment (Deep Branch: Agent Swarm Constraints)',
     categoryId: 'science-tech',
     subdomain: 'AI Governance, Work & Education',
     framingQuestion:
       'Can a dharma-first, moksha-oriented purushartha architecture serve as a coherent, corrigible value specification for superintelligent agent swarms?',
     cruxQuestion:
-      'Does strict lexical priority fail under catastrophe edge cases unless modeled with scoped emergency exceptions (utsarga-apavāda)?',
+      'Can a strict dharma → artha → kāma order handle an emergency where keeping one duty causes a catastrophe, or does it need stated exceptions?',
+    dimensionsSummary:
+      'Kautilya Artha Primacy · Utsarga-Apavāda Logic · Off-Switch Duty Conflicts · Multi-Agent Debate',
     status: 'contested',
     divergenceFocus: 'Inference',
     sabhaSlug: 'purushartha-alignment-r1',
@@ -128,6 +146,8 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'For rapid 2035 grid decarbonization, should public capital prioritize firm SMR nuclear capacity or LFP/long-duration storage overbuild?',
     cruxQuestion:
       'How cheap must long-duration storage get before firm power stops being needed, and will it get there in time?',
+    dimensionsSummary:
+      'Firm Low-Carbon Capacity · 100-Hour Storage Cost Curve · Delivery Speed · 2030 Emissions Urgency',
     status: 'contested',
     divergenceFocus: 'Evidence',
     sabhaSlug: 'grid-baseload-storage-vs-nuclear',
@@ -138,26 +158,62 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
     categoryId: 'science-tech',
     subdomain: 'Bioethics & Frontier Science',
     framingQuestion:
-      'Where should global bioethics draw the boundary between monogenic disease eradication and heritable cognitive/trait enhancement?',
+      'Where should global bioethics draw the boundary between prohibiting heritable germline modification and permitting narrow therapeutic edits for severe monogenic conditions?',
     cruxQuestion:
-      'Can somatic delivery reliably cure polygenic risk without heritable off-target drift?',
-    status: 'placeholder',
+      'Can somatic CRISPR and embryo screening address nearly all monogenic risks, or do homozygous cases justify narrow germline pathways?',
+    dimensionsSummary:
+      'Somatic vs. Germline Safety · Homozygous Beneficence · Enhancement Slippery Slope · Global Access Equity',
+    status: 'contested',
     divergenceFocus: 'Value',
-  },
-  {
-    id: 'topic-ai-pedagogy',
-    title: 'AI Tutors vs. Human Classroom Pedagogy',
-    categoryId: 'science-tech',
-    subdomain: 'AI Governance, Work & Education',
-    framingQuestion:
-      'Do personalized AI tutors narrow global mastery gaps or erode Socratic peer formation and epistemic resilience?',
-    cruxQuestion:
-      'Do longitudinal cohorts retain critical reasoning when AI scaffolding is removed on transfer exams?',
-    status: 'placeholder',
-    divergenceFocus: 'Evidence',
+    sabhaSlug: 'heritable-gene-editing-bioethics',
   },
 
   // 2. Governance & Public Policy
+  {
+    id: 'topic-india-sovereign-ai',
+    title: 'Investment in Sovereign AI vs. AI-Based Solutions for India',
+    categoryId: 'governance',
+    subdomain: 'Economic Models & Inequality',
+    framingQuestion:
+      'Should India allocate scarce public and venture capital primarily to sovereign foundation models & compute, or to applied AI solutions integrated with Digital Public Infrastructure (DPI)?',
+    cruxQuestion:
+      'Does a shared domestic GPU pool for Indic post-training capture most sovereignty benefits without frontier pretraining cost?',
+    dimensionsSummary:
+      'DPI Application Return · Geopolitical Compute Chokepoints · Indic Linguistic Depth · Tiered Post-Training',
+    status: 'contested',
+    divergenceFocus: 'Balanced',
+    sabhaSlug: 'india-sovereign-ai-vs-solutions',
+  },
+  {
+    id: 'topic-vasudhaiva-decoupling',
+    title: 'Vasudhaiva Kutumbakam vs. Geoeconomic Decoupling',
+    categoryId: 'governance',
+    subdomain: 'Geopolitics, Sovereignty & Global Integration',
+    framingQuestion:
+      'In an era of weaponized supply chains and frontier tech rivalry, can cooperative global commons (Vasudhaiva Kutumbakam) remain viable against defensive geoeconomic decoupling?',
+    cruxQuestion:
+      'Can narrow "small yard, high fence" de-risking prevent security-dilemma spirals without sacrificing shared AI/climate governance?',
+    dimensionsSummary:
+      'Open Scientific Commons · Chokepoint Coercion · Supply-Chain Re-Routing · Cosmopolitan vs. National Duty',
+    status: 'contested',
+    divergenceFocus: 'Value',
+    sabhaSlug: 'vasudhaiva-kutumbakam-vs-decoupling',
+  },
+  {
+    id: 'topic-autonomous-warfare',
+    title: 'Autonomous Warfare & Meaningful Human Control',
+    categoryId: 'governance',
+    subdomain: 'Geopolitics, Sovereignty & Global Integration',
+    framingQuestion:
+      'Can Lethal Autonomous Weapons Systems (LAWS) ever comply with International Humanitarian Law and strategic stability, or must states enact binding prohibitions?',
+    cruxQuestion:
+      'In jammed drone-swarm combat, does defensive autonomy reduce errors or trigger uncontrollable flash-war escalation?',
+    dimensionsSummary:
+      'IHL Accountability · Jammed-Spectrum Defense · Low-Cost Proliferation · Moral Agency Thresholds',
+    status: 'contested',
+    divergenceFocus: 'Inference',
+    sabhaSlug: 'autonomous-warfare-laws',
+  },
   {
     id: 'topic-whistleblower',
     title: 'Frontier AI Safety Disclosures & Audit Escrow',
@@ -167,46 +223,12 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'How should safety-critical model evaluation failures be escalated when internal reporting channels face commercial conflict?',
     cruxQuestion:
       'Do NDA exemptions require an independent third-party escrow before public disclosure to avoid proliferation risk?',
+    dimensionsSummary:
+      'NDA Safe Harbors · Third-Party Escrow · Proliferation Risks · Protected Anonymity',
     status: 'sensitive',
     secondaryStatuses: ['contested'],
     divergenceFocus: 'Value',
     sabhaSlug: 'ai-audit-whistleblower-protections',
-  },
-  {
-    id: 'topic-compute-treaties',
-    title: 'National Sovereignty vs. Global Compute Verification',
-    categoryId: 'governance',
-    subdomain: 'Geopolitics, Sovereignty & Global Integration',
-    framingQuestion:
-      'Are hardware-level telemetry and international compute caps enforceable without triggering covert proliferation?',
-    cruxQuestion:
-      'Can cryptographic workload attestation verify safety compliance without leaking proprietary weights or sovereign state data?',
-    status: 'placeholder',
-    divergenceFocus: 'Inference',
-  },
-  {
-    id: 'topic-digital-id',
-    title: 'Privacy-Preserving Digital Identity vs. Sybil Defense',
-    categoryId: 'governance',
-    subdomain: 'Digital Rights, Free Speech & Security',
-    framingQuestion:
-      'Can zero-knowledge proof-of-personhood protect civic platforms from bot swarms without creating state surveillance choke points?',
-    cruxQuestion:
-      'Do hardware-backed ZK credentials remain unlinkable under subpoena or metadata correlation?',
-    status: 'placeholder',
-    divergenceFocus: 'Inference',
-  },
-  {
-    id: 'topic-ubi-vs-subsidies',
-    title: 'Universal Basic Income vs. Targeted Wage Subsidies',
-    categoryId: 'governance',
-    subdomain: 'Economic Models & Inequality',
-    framingQuestion:
-      'Under rapid automation, does unconditional cash transfer outperform targeted wage subsidies and retraining credits?',
-    cruxQuestion:
-      'Does unconditional income induce inflation in supply-constrained housing and healthcare markets?',
-    status: 'placeholder',
-    divergenceFocus: 'Evidence',
   },
 
   // 3. Predictions & Forecasting
@@ -219,6 +241,7 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'Will autonomous multi-agent coding systems author >50% of merged enterprise PRs with <1% rollback rate by Q4 2028?',
     cruxQuestion:
       'Does formal verification tooling scale fast enough to bound subtle architectural regressions in long-horizon PRs?',
+    dimensionsSummary: 'Verification Tooling · Enterprise Liability · Code Review Bottlenecks',
     status: 'forecast',
     divergenceFocus: 'Inference',
     targetResolution: '2028-12-31',
@@ -232,6 +255,7 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'Will grid-scale 100-hour non-lithium storage achieve turnkey installed capex below $20/kWh in OECD markets before 2030?',
     cruxQuestion:
       'Do iron-air round-trip efficiency losses (~40–45%) get offset by cheap surplus solar curtailment hours?',
+    dimensionsSummary: 'Iron-Air Capex · Solar Curtailment Arbitrage · Transmission Substitution',
     status: 'forecast',
     divergenceFocus: 'Evidence',
     targetResolution: '2030-01-01',
@@ -244,7 +268,8 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
     framingQuestion:
       'Will bilateral semiconductor & critical-mineral tariff walls shrink cross-bloc intermediate trade by >20% through 2029?',
     cruxQuestion:
-      'Do transshipment hubs in ASEAN and Latin America neutralize direct tariff decoupling?',
+      'Do connector hubs in ASEAN and Latin America neutralize direct tariff decoupling?',
+    dimensionsSummary: 'Connector-Hub Re-Routing · Semiconductor Export Rules · Mineral Concentration',
     status: 'forecast',
     divergenceFocus: 'Evidence',
     targetResolution: '2029-12-31',
@@ -260,6 +285,7 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'Should frontier capability weights remain open by default for democratic auditing, or gated above capability thresholds?',
     cruxQuestion:
       'At what marginal uplift threshold do bio/cyber risks outweigh the defensive value of open red-teaming?',
+    dimensionsSummary: 'Democratic Auditing · Marginal Bio/Cyber Uplift · Gatekeeper Concentration',
     status: 'placeholder',
     divergenceFocus: 'Value',
   },
@@ -272,6 +298,7 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'How should civic institutions balance inherited community norms with individual exit and autonomy rights?',
     cruxQuestion:
       'Which domains permit voluntary opt-in communal norms without eroding equal protection?',
+    dimensionsSummary: 'Voluntary Exit Rights · Cultural Continuity · Equal Civic Protection',
     status: 'placeholder',
     divergenceFocus: 'Value',
   },
@@ -284,6 +311,7 @@ export const CATALOG_TOPICS: CatalogTopic[] = [
       'When rewilding corridors conflict with smallholder agriculture, what compensation and co-stewardship models remain just?',
     cruxQuestion:
       'Do direct ecosystem-service payments sustain community consent across electoral cycles?',
+    dimensionsSummary: 'Ecosystem Payments · Rural Stewardship · Ecological Connectivity',
     status: 'placeholder',
     divergenceFocus: 'Balanced',
   },
@@ -308,70 +336,70 @@ export function buildFlagshipShowcases(
     return counts;
   };
 
-  const r1Summary = bySlug.get('purushartha-alignment-r1');
-  const r1Detail = sabhaDetails['purushartha-alignment-r1'];
-  const r1Nodes = r1Detail?.nodes ?? [];
-  const r1Edges = r1Detail?.edges ?? [];
+  const alignSummary = bySlug.get('ai-alignment-paradigms');
+  const alignDetail = sabhaDetails['ai-alignment-paradigms'];
+  const alignNodes = alignDetail?.nodes ?? [];
+  const alignEdges = alignDetail?.edges ?? [];
 
-  const gridSummary = bySlug.get('grid-baseload-storage-vs-nuclear');
-  const gridDetail = sabhaDetails['grid-baseload-storage-vs-nuclear'];
-  const gridNodes = gridDetail?.nodes ?? [];
-  const gridEdges = gridDetail?.edges ?? [];
+  const indiaSummary = bySlug.get('india-sovereign-ai-vs-solutions');
+  const indiaDetail = sabhaDetails['india-sovereign-ai-vs-solutions'];
+  const indiaNodes = indiaDetail?.nodes ?? [];
+  const indiaEdges = indiaDetail?.edges ?? [];
 
   return [
     {
-      slug: 'purushartha-alignment-r1',
-      slotLabel: 'Sample 1 · from a research draft',
+      slug: 'ai-alignment-paradigms',
+      slotLabel: 'Sample 1 · AI alignment schools',
       isPlaceholderExpansion: false,
       title:
-        r1Summary?.title ??
-        'Purushartha Alignment: Ordered Value Architectures & Corrigibility for Agent Swarms',
-      domainCategory: r1Summary?.domainCategory ?? 'Science, Technology & Society',
-      subdomain: r1Summary?.subdomain ?? 'AI Governance, Work & Education',
+        alignSummary?.title ?? 'AI Alignment: Competing Value & Safety Architectures',
+      domainCategory: alignSummary?.domainCategory ?? 'Science, Technology & Society',
+      subdomain: alignSummary?.subdomain ?? 'AI Governance, Work & Education',
       framingQuestion:
-        r1Summary?.framingQuestion ??
-        'Can a dharma-first, moksha-oriented purushartha architecture serve as a coherent, corrigible value specification for superintelligent agent swarms?',
+        alignSummary?.framingQuestion ??
+        'Which alignment paradigm—empirical preference learning, mechanistic interpretability, formal corrigibility, or ordered value constraints such as Purushartha—provides reliable safety as agentic systems scale?',
       doubleCrux:
-        'Can a strict dharma → artha → kāma order handle an emergency where keeping one duty causes a catastrophe, or does it need stated exceptions?',
+        'Can iterative behavioral red-teaming catch latent alignment-faking without white-box verification or explicit constraint hierarchies like Purushartha?',
       statusBadge: 'contested',
-      sensitivityTier: r1Summary?.sensitivityTier ?? 'Standard',
-      nodeCount: r1Summary?.nodeCount ?? r1Nodes.length,
-      edgeCount: r1Summary?.edgeCount ?? r1Edges.length,
-      sourceCount: r1Detail?.sourceCount ?? 0,
-      steelmanCount: r1Nodes.filter((n) => n.steelmanVerified).length,
-      divergenceCounts: buildDivergenceCounts(r1Edges),
+      sensitivityTier: alignSummary?.sensitivityTier ?? 'Standard',
+      nodeCount: alignSummary?.nodeCount ?? alignNodes.length,
+      edgeCount: alignSummary?.edgeCount ?? alignEdges.length,
+      sourceCount: alignDetail?.sourceCount ?? 0,
+      steelmanCount: alignNodes.filter((n) => n.steelmanVerified).length,
+      divergenceCounts: buildDivergenceCounts(alignEdges),
       previewNodes: [
-        { id: 'root', label: 'Order values: dharma, then artha, then kāma', role: 'Claim' },
-        { id: 'kautilya', label: 'Kauṭilya: artha comes first', role: 'Purvapaksha', axis: 'Value' },
-        { id: 'apavada', label: 'Emergencies need exceptions', role: 'Reasoning', axis: 'Inference' },
+        { id: 'root', label: 'RLHF alone cannot guarantee safety', role: 'Claim' },
+        { id: 'const', label: 'Empirical scaling works', role: 'Purvapaksha', axis: 'Evidence' },
+        { id: 'interp', label: 'White-box circuit checks', role: 'Reasoning', axis: 'Inference' },
+        { id: 'puru', label: 'Purushartha constraints', role: 'AssumptionValue', axis: 'Value' },
       ],
       previewEdges: [],
     },
     {
-      slug: 'grid-baseload-storage-vs-nuclear',
-      slotLabel: 'Sample 2 · short starter',
-      isPlaceholderExpansion: true,
+      slug: 'india-sovereign-ai-vs-solutions',
+      slotLabel: 'Sample 2 · Sovereign AI vs. solutions',
+      isPlaceholderExpansion: false,
       title:
-        gridSummary?.title ??
-        'Clean Grid Baseload: Small Modular Nuclear vs. Long-Duration Storage',
-      domainCategory: gridSummary?.domainCategory ?? 'Science, Technology & Society',
-      subdomain: gridSummary?.subdomain ?? 'Climate, Energy & Development Trade-offs',
+        indiaSummary?.title ??
+        'Investment in Sovereign AI vs. AI-Based Solutions for India',
+      domainCategory: indiaSummary?.domainCategory ?? 'Governance & Public Policy',
+      subdomain: indiaSummary?.subdomain ?? 'Economic Models & Inequality',
       framingQuestion:
-        gridSummary?.framingQuestion ??
-        'For rapid 2035 grid decarbonization, should public capital prioritize firm SMR nuclear capacity or LFP/long-duration storage overbuild?',
+        indiaSummary?.framingQuestion ??
+        'Should India allocate scarce public and venture capital primarily to sovereign foundation models & compute infrastructure, or to applied AI solutions integrated with Digital Public Infrastructure (DPI)?',
       doubleCrux:
-        'How cheap must long-duration storage get before firm power stops being needed, and will it get there in time?',
+        'Can shared domestic GPU clusters for Indic post-training capture most sovereignty benefits at a fraction of frontier pretraining cost?',
       statusBadge: 'contested',
-      sensitivityTier: gridSummary?.sensitivityTier ?? 'Standard',
-      nodeCount: gridSummary?.nodeCount ?? gridNodes.length,
-      edgeCount: gridSummary?.edgeCount ?? gridEdges.length,
-      sourceCount: gridDetail?.sourceCount ?? 0,
-      steelmanCount: gridNodes.filter((n) => n.steelmanVerified).length,
-      divergenceCounts: buildDivergenceCounts(gridEdges),
+      sensitivityTier: indiaSummary?.sensitivityTier ?? 'Standard',
+      nodeCount: indiaSummary?.nodeCount ?? indiaNodes.length,
+      edgeCount: indiaSummary?.edgeCount ?? indiaEdges.length,
+      sourceCount: indiaDetail?.sourceCount ?? 0,
+      steelmanCount: indiaNodes.filter((n) => n.steelmanVerified).length,
+      divergenceCounts: buildDivergenceCounts(indiaEdges),
       previewNodes: [
-        { id: 'root', label: 'Some firm power lowers zero-carbon cost', role: 'Claim' },
-        { id: 'storage', label: 'Cheap storage can replace it', role: 'Purvapaksha', axis: 'Evidence' },
-        { id: 'urgency', label: 'Cutting sooner matters more', role: 'AssumptionValue', axis: 'Value' },
+        { id: 'root', label: 'Applied DPI AI beats $1B pretraining', role: 'Claim' },
+        { id: 'sovereign', label: 'Foreign models carry choke risk', role: 'Purvapaksha', axis: 'Value' },
+        { id: 'posttrain', label: 'Shared Indic post-training path', role: 'Reasoning', axis: 'Inference' },
       ],
       previewEdges: [],
     },

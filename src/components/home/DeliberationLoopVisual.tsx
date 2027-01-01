@@ -48,7 +48,7 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
       num: '04',
       title: dualTerm(termMode, 'Living Synthesis & Brief', 'Siddhānta'),
       subtitle: 'Revisable, never locked',
-      body: 'The current map exports as a brief (.md or JSON-LD). Syntheses are written by hand for now.',
+      body: 'The current map exports as a structured brief (.md). Syntheses are written by hand for now.',
       Icon: FileDown,
       accent: 'border-emerald-700 text-emerald-950 bg-emerald-50/50',
     },
@@ -134,15 +134,15 @@ export function DeliberationLoopVisual({ termMode }: DeliberationLoopVisualProps
 
           <div className="rounded-xl border border-teal-200 bg-teal-50/40 p-4 lg:col-span-6">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wide text-[#16325c]">
-              <span>Zero-Token BYO-AI Workflow (Your Own AI)</span>
+              <span>Bring Your Own AI Assistant</span>
               <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#108a80]">
-                $0 Platform AI Spend
+                Human-Stewarded
               </span>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
               <div className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-2 font-medium text-stone-800">
                 <Bot className="h-3.5 w-3.5 text-[#108a80]" />
-                1. Copy Prompt → Your AI / GitHub
+                1. Copy Prompt → Your AI / Notes
               </div>
               <span className="font-bold text-stone-400">→</span>
               <div className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-2 font-medium text-stone-800">
