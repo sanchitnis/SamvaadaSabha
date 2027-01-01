@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { EpistemicDomainError } from '@/domain/index';
 import { sabhaService } from '@/services/sabhaService';
+import { rejectIfPublicWritesDisabled } from '@/services/writeGuard';
 
 const ContestSchema = z.object({
   targetNodeId: z.string().min(1),
@@ -18,6 +19,9 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ slug: string }> },
 ) {
+  const rejected = rejectIfPublicWritesDisabled();
+  if (rejected) return rejected;
+
   const { slug } = await context.params;
   try {
     const json = await request.json();
