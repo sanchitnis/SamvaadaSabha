@@ -212,7 +212,7 @@ export function FlagshipShowcase({ termMode, flagships }: FlagshipShowcaseProps)
                   href={`/sabhas/${encodeURIComponent(item.slug)}`}
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#16325c] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1e4378]"
                 >
-                  Read and challenge this debate <ArrowRight className="h-3.5 w-3.5" />
+                  Read this debate <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
                   href={`/api/sabhas/${encodeURIComponent(item.slug)}/brief?format=md`}

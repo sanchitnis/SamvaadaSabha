@@ -4,13 +4,12 @@ import { Check, Minus } from 'lucide-react';
 
 const WORKS = [
   'Read a debate as a map of claims, objections and sources',
-  'Object to a claim, after restating it, on evidence, reasoning or values',
-  'Import an argument drafted with your own AI chatbot; loops are rejected and likely duplicates flagged',
+  'See for each claim whether people dispute the evidence, the reasoning or the values, and which sources it cites',
   'Download the current state of a debate as a brief (.md or JSON-LD)',
 ];
 
 const NOT_YET = [
-  'No sign-in: anyone can post, and names and identity type are not checked',
+  'Posting: objections and imports are built, but paused on this site until there is sign-in',
   'No way for the other side to confirm that a restatement is fair',
   'No way to reply, withdraw or close an objection, so a challenged claim stays challenged',
   'No review screen for held anonymous submissions, no translation, no forecast scoring',
@@ -48,9 +47,9 @@ export function WorksToday({ primarySabhaSlug }: { primarySabhaSlug: string }) {
           <Link href={`/sabhas/${encodeURIComponent(primarySabhaSlug)}`} className="font-semibold text-[#108a80] underline">
             sample debate
           </Link>{' '}
-          and challenge the weakest step, or{' '}
+          and find the weakest step, then{' '}
           <a href="https://github.com/sanchitnis/SamvaadaSabha/issues" className="font-semibold text-[#108a80] underline">
-            tell us what is missing
+            tell us on GitHub
           </a>
           .
         </p>

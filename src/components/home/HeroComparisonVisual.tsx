@@ -96,7 +96,7 @@ export function HeroComparisonVisual({
               href={`/sabhas/${encodeURIComponent(primarySabhaSlug)}`}
               className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-[#16325c] shadow-xs transition hover:border-[#108a80] hover:bg-teal-50/40"
             >
-              Challenge a claim <ArrowRight className="h-4 w-4" />
+              Explore a debate <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
