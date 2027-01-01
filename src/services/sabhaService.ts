@@ -27,6 +27,7 @@ import {
   stagingSubmissions,
 } from '../db/schema';
 import { compileDeliberativeBrief, DeliberativeBrief } from './briefCompiler';
+import { syncSeedContent } from './seedSync';
 import { getAllStarterBundles } from './starterBundles';
 
 export interface StagingItem {
@@ -163,6 +164,18 @@ async function persistBundleToNeon(db: NeonDatabase, bundle: SamvaadaBundle): Pr
 class SabhaStore {
   private readonly memorySabhas = new Map<string, SabhaRecord>();
   private memoryInitialized = false;
+  private neonStarterSynced = false;
+
+  private async ensureNeonStarterSabhasSynced(db: NeonDatabase): Promise<void> {
+    if (this.neonStarterSynced) {
+      return;
+    }
+    for (const bundle of getAllStarterBundles()) {
+      await persistBundleToNeon(db, bundle);
+      await syncSeedContent(db, bundle, true);
+    }
+    this.neonStarterSynced = true;
+  }
 
   private ensureMemoryInitialized(): void {
     if (this.memoryInitialized) {
@@ -213,11 +226,8 @@ class SabhaStore {
     const db = getNeonDb();
     if (db) {
       try {
-        const dbSabhas = await db.select().from(sabhas);
-        if (dbSabhas.length === 0) {
-          await this.seedAllStarterBundlesToNeon();
-        }
-        const refreshedSabhas = dbSabhas.length > 0 ? dbSabhas : await db.select().from(sabhas);
+        await this.ensureNeonStarterSabhasSynced(db);
+        const refreshedSabhas = await db.select().from(sabhas);
         const allNodes = await db.select({ id: nodes.id, sabhaId: nodes.sabhaId }).from(nodes);
         const allEdges = await db.select({ id: edges.id, sabhaId: edges.sabhaId }).from(edges);
         const allStaging = await db
@@ -268,6 +278,7 @@ class SabhaStore {
     const db = getNeonDb();
     if (db) {
       try {
+        await this.ensureNeonStarterSabhasSynced(db);
         const [sabhaRow] = await db.select().from(sabhas).where(eq(sabhas.slug, slug)).limit(1);
         if (sabhaRow) {
           const [dbNodes, dbEdges, dbSources, dbStaging, dbSteward] = await Promise.all([
@@ -462,6 +473,7 @@ class SabhaStore {
     const db = getNeonDb();
     if (db) {
       try {
+        await this.ensureNeonStarterSabhasSynced(db);
         const [sabhaRow] = await db.select().from(sabhas).where(eq(sabhas.slug, slug)).limit(1);
         if (!sabhaRow) {
           await persistBundleToNeon(db, result.bundle);
@@ -636,6 +648,7 @@ class SabhaStore {
     const db = getNeonDb();
     if (db) {
       try {
+        await this.ensureNeonStarterSabhasSynced(db);
         const [sabhaRow] = await db.select().from(sabhas).where(eq(sabhas.slug, slug)).limit(1);
         if (sabhaRow) {
           const [actorRow] = await db
