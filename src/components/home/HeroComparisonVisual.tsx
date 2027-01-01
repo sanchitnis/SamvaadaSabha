@@ -30,7 +30,7 @@ export function HeroComparisonVisual({
         <div className="lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50/80 px-3 py-1 text-xs font-medium text-[#108a80]">
             <Clock className="h-3.5 w-3.5" />
-            <span>1–3 Minute Overview · Canonical Argument Commons</span>
+            <span>Early prototype · open for critique</span>
           </div>
 
           <h1
@@ -44,14 +44,13 @@ export function HeroComparisonVisual({
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-700">
-            Online comment feeds bury real insights under outrage, duplicate replies, and mixed-up
-            facts vs. values.{' '}
-            <strong className="font-semibold text-stone-900">SamvaadaSabha</strong> turns any
-            complex debate into a single, living argument map—where opponents must{' '}
+            Comment threads repeat themselves and mix up facts, logic and values.{' '}
+            <strong className="font-semibold text-stone-900">SamvaadaSabha</strong> lays a debate out
+            as one argument map. To object to a claim you first restate{' '}
             <span className="underline decoration-[#cd760e] decoration-2 underline-offset-4">
-              {dualTerm(termMode, 'steelman each other fairly', 'Pūrvapakṣa')}
-            </span>{' '}
-            before contesting a single claim.
+              {dualTerm(termMode, 'its strongest version', 'Pūrvapakṣa')}
+            </span>
+            , then say whether you dispute the facts, the reasoning or the values.
           </p>
 
           {/* 3 Instant Value Pills */}
@@ -62,7 +61,7 @@ export function HeroComparisonVisual({
                 {dualTerm(termMode, 'Facts', 'Pramāṇa')}
               </div>
               <p className="mt-1 text-[11px] leading-snug text-stone-600">
-                Primary sources &amp; data verified separately from opinions.
+                Sources are listed with how far each has been checked.
               </p>
             </div>
             <div className="rounded-xl border border-stone-200 bg-white p-3 shadow-xs">
@@ -71,7 +70,7 @@ export function HeroComparisonVisual({
                 {dualTerm(termMode, 'Reasoning', 'Tarka')}
               </div>
               <p className="mt-1 text-[11px] leading-snug text-stone-600">
-                Causal chains, assumptions &amp; testable Double Cruxes.
+                Does the conclusion follow from the agreed facts?
               </p>
             </div>
             <div className="rounded-xl border border-stone-200 bg-white p-3 shadow-xs">
@@ -91,28 +90,28 @@ export function HeroComparisonVisual({
               href="#flagship-debates"
               className="inline-flex items-center gap-2 rounded-xl bg-[#16325c] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1e4378]"
             >
-              See Flagship Debates <ArrowDown className="h-4 w-4" />
+              See the sample debates <ArrowDown className="h-4 w-4" />
             </a>
             <Link
               href={`/sabhas/${encodeURIComponent(primarySabhaSlug)}`}
               className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-[#16325c] shadow-xs transition hover:border-[#108a80] hover:bg-teal-50/40"
             >
-              Try Interactive Graph <ArrowRight className="h-4 w-4" />
+              Explore a debate <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-stone-600">
             <span className="inline-flex items-center gap-1">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#108a80]" />
-              <strong>{liveSabhaCount}</strong> live seeded Sabhas
+              <strong>{liveSabhaCount}</strong> sample debates
             </span>
             <span>·</span>
             <span>
-              <strong>{totalTopicsCount}</strong> mapped topics across 4 domains
+              <strong>{totalTopicsCount}</strong> proposed topics
             </span>
             <span>·</span>
             <span>
-              <strong>$0</strong> server AI token lock-in
+              No built-in AI: bring your own
             </span>
           </div>
         </div>
@@ -126,7 +125,7 @@ export function HeroComparisonVisual({
                   Why Public Discourse Fails — And How a Sabha Fixes It
                 </h2>
                 <p className="text-xs text-stone-500">
-                  Visual comparison: Chronological Noise vs. Canonical Argument Map (DAG)
+                  The aim: a comment thread compared with an argument map
                 </p>
               </div>
               <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
@@ -232,7 +231,7 @@ export function HeroComparisonVisual({
                     Framing Doubt (Saṃśaya)
                   </text>
                   <text x="130" y="36" textAnchor="middle" fontSize="8" fill="#cbd5e1">
-                    1 canonical node · zero duplicates
+                    one node per claim · no loops
                   </text>
 
                   {/* Steelman Shield */}
@@ -241,7 +240,7 @@ export function HeroComparisonVisual({
                     ★ Steelman Gate (Pūrvapakṣa)
                   </text>
                   <text x="130" y="79" textAnchor="middle" fontSize="8" fill="#92400e">
-                    Opponent confirms fairness first
+                    Restate it before you object
                   </text>
 
                   <line x1="130" y1="42" x2="130" y2="54" stroke="#16325c" strokeWidth="1.5" markerEnd="url(#hero-arrow)" />
@@ -299,7 +298,7 @@ export function HeroComparisonVisual({
                     Transparent Divergence &amp; Synthesis
                   </text>
                   <text x="130" y="201" textAnchor="middle" fontSize="7.8" fill="#ccfbf1">
-                    Brief exported · Dissent preserved
+                    Brief export · dissent kept
                   </text>
                 </svg>
               </div>

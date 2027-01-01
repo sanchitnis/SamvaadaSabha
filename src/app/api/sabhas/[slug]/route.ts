@@ -15,6 +15,9 @@ export async function GET(
     slug: data.record.slug,
     sabha: data.record.bundle.sabha,
     sources: data.record.bundle.sources,
+    citationsByNode: Object.fromEntries(
+      data.record.bundle.nodes.map((n) => [n.id, n.citations]),
+    ),
     syntheses: data.record.bundle.syntheses,
     nodes: data.nodes,
     edges: data.edges,

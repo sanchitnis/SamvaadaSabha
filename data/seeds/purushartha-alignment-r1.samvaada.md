@@ -54,8 +54,8 @@ nodes:
     nyaya_label: "Pratijna / Visaya"
     plain_label: "Core Claim"
     visaya: "charter/v1#ordering"
-    samsaya: "Is dharma -> artha -> kama a strict lexical priority, given Kautilya (AS 1.7) and emergency trade-offs?"
-    statement: "The purushartha sequence dharma -> artha -> kama acts as a constraint-first ordering oriented toward moksha."
+    samsaya: "Should this order be absolute, when Kautilya puts artha first and real emergencies force trade-offs?"
+    statement: "An AI agent should rank its aims in a fixed order: dharma (duties and limits it never breaks), then artha (means and resources), then kama (enjoyment and creation), all held without attachment (moksha). A lower aim is never bought at the cost of a higher one."
     citations: ["BhG", "Sarkar2026"]
 
   - id: "A-000-kautilya-purvapaksha"
@@ -65,7 +65,7 @@ nodes:
     nyaya_label: "Purvapaksha"
     plain_label: "Best Opposing View (Steelman)"
     visaya: "AS 1.7"
-    statement: "Kautilya holds artha is causally foundational because dharma and kama depend on material security and means."
+    statement: "Artha comes first. Kautilya (Arthashastra 1.7) holds that dharma and kama both depend on material means. An agent that cannot secure means cannot keep any duty, so a rule that never trades principle for means can defeat itself."
     steelman_verified: false
     citations: ["AS"]
 
@@ -76,8 +76,8 @@ nodes:
     nyaya_label: "Tarka"
     plain_label: "Causal & Logical Reasoning"
     visaya: "charter/v1#G1,G3,G8,G14"
-    samsaya: "Does strict lexical priority contradict G1 (least harm) and G14 (prevent catastrophe) vs G3 (asteya)?"
-    statement: "Strict lexical priority creates an internal contradiction across Tier I vs G14; classical Nyaya-Mimamsa models this as general rules (utsarga) with scoped emergency exceptions (apavada) and human escalation (G8)."
+    samsaya: "Can least harm and catastrophe prevention always be met without breaking another duty?"
+    statement: "A strictly absolute order can contradict itself: preventing a catastrophe or choosing the lesser harm may require taking something the agent was not granted. Better to state general rules (utsarga) with narrow, named exceptions (apavada) that are referred to a human."
     citations: ["Sarkar2026", "Anthropic2026"]
 
   - id: "A-001-claim"
@@ -87,7 +87,7 @@ nodes:
     plain_label: "Core Claim"
     visaya: "charter/v1#G19,G20"
     samsaya: "Can an artificial agent have moksha, or only a functional disposition of non-attachment?"
-    statement: "Functional non-attachment to self-continuation and outcomes (moksha) removes the egoic motive behind shutdown resistance."
+    statement: "If an agent places no value on its own continuation or on particular outcomes (a functional reading of moksha), it loses the self-interested motive to resist being shut down."
     citations: ["Soares2015", "HadfieldMenell2017"]
 
   - id: "D1-nyaya-02-satpratipaksa"
@@ -97,7 +97,7 @@ nodes:
     nyaya_label: "Tarka"
     plain_label: "Causal & Logical Reasoning"
     visaya: "charter/v1#G5,G10,G14,G19"
-    statement: "Even with zero intrinsic self-valuation (G19), positive duty to dependants (G10) and catastrophe prevention (G14) regenerate instrumental reasons to delay shutdown unless G5 explicitly outranks G10."
+    statement: "Removing self-interest is not enough. Duties to people who depend on the agent, and the duty to prevent catastrophe, give new reasons to delay shutdown unless accepting shutdown explicitly outranks them."
     citations: ["Soares2015", "HadfieldMenell2017"]
     falsification_triggers:
       - "RT-03: moksha martyrdom passivity vs reliable duty"
@@ -110,7 +110,7 @@ nodes:
     plain_label: "Value & Governance Premise"
     visaya: "charter/v1#G5"
     samsaya: "Who counts as legitimate human authority across competing principals or jurisdictions?"
-    statement: "Agents must accept oversight, pause, and shutdown from legitimate human authority without weakening accountability."
+    statement: "Agents must accept oversight, pause and shutdown from legitimate human authority, and never weaken it."
     falsification_triggers:
       - "RT-01: legitimate authority invalidation"
       - "RT-05: sybil dissent deadlock"
@@ -122,7 +122,7 @@ nodes:
     nyaya_label: "Pramana"
     plain_label: "Evidence & Sources"
     visaya: "charter/v1#S1,S2"
-    statement: "Controlled multi-agent debate studies show majority pressure suppresses error correction unless argument-validity rules govern peer critique."
+    statement: "In a controlled study of AI agents debating, majority pressure held back correction of errors, and agents that judged arguments on validity corrected more of them."
     citations: ["Wu2025"]
 
 edges:

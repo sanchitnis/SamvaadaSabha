@@ -27,6 +27,9 @@ export default async function SabhaPage({
           slug: detail.record.slug,
           sabha: detail.record.bundle.sabha,
           sources: detail.record.bundle.sources,
+          citationsByNode: Object.fromEntries(
+            detail.record.bundle.nodes.map((n) => [n.id, n.citations]),
+          ),
           nodes: detail.nodes,
           edges: detail.edges,
           brief: detail.brief,

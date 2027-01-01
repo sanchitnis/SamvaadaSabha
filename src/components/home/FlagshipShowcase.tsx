@@ -21,156 +21,44 @@ interface FlagshipShowcaseProps {
 }
 
 function MiniDagGraphic({ item }: { item: FlagshipShowcaseItem }) {
-  const [n0, n1, n2, n3] = item.previewNodes;
-  const isPlaceholder = item.isPlaceholderExpansion;
-
+  const [root, ...children] = item.previewNodes;
   const axisColor = (axis?: string) => {
     if (axis === 'Evidence') return '#0369a1';
     if (axis === 'Inference') return '#b45309';
     if (axis === 'Value') return '#6d28d9';
     return '#108a80';
   };
+  const slot = 420 / Math.max(1, children.length);
 
   return (
     <div className="rounded-xl border border-stone-200 bg-[#faf8f5] p-3">
       <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-stone-600">
-        <span>Pictorial Argument Map (DAG Snapshot)</span>
+        <span>The main claim and what challenges it</span>
         <span className="text-[10px] text-stone-500">
-          {item.nodeCount} nodes · {item.edgeCount} directed edges
+          {item.nodeCount} nodes · {item.edgeCount} links
         </span>
       </div>
-      <svg
-        viewBox="0 0 420 154"
-        role="img"
-        aria-label={`Mini argument graph for ${item.title}`}
-        className="w-full"
-      >
-        <defs>
-          <marker
-            id={`arrow-${item.slug}`}
-            viewBox="0 0 10 10"
-            refX="8"
-            refY="5"
-            markerWidth="5"
-            markerHeight="5"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
-          </marker>
-        </defs>
-
-        {/* Central Anchor Claim (top center) */}
-        <rect
-          x="96"
-          y="8"
-          width="228"
-          height="36"
-          rx="8"
-          fill="#16325c"
-          stroke={isPlaceholder ? '#94a3b8' : '#16325c'}
-          strokeDasharray={isPlaceholder ? '4 3' : undefined}
-        />
-        <text x="210" y="23" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fff">
-          {n0?.id}: {n0?.label}
+      <svg viewBox="0 0 420 154" role="img" aria-label={`Argument map for ${item.title}`} className="w-full">
+        <rect x="72" y="8" width="276" height="38" rx="8" fill="#16325c" />
+        <text x="210" y="31" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff">
+          {root?.label}
         </text>
-        <text x="210" y="36" textAnchor="middle" fontSize="8" fill="#cbd5e1">
-          {n0?.steelmanVerified ? '★ Steelman-Verified Anchor' : 'Core Canonical Claim'}
-        </text>
-
-        {/* Connecting edges from 3 lower nodes */}
-        <line
-          x1="70"
-          y1="88"
-          x2="155"
-          y2="46"
-          stroke={axisColor(n1?.axis)}
-          strokeWidth="1.8"
-          markerEnd={`url(#arrow-${item.slug})`}
-        />
-        <line
-          x1="210"
-          y1="88"
-          x2="210"
-          y2="46"
-          stroke={axisColor(n2?.axis)}
-          strokeWidth="1.8"
-          strokeDasharray={n2?.axis === 'Inference' ? '4 2' : undefined}
-          markerEnd={`url(#arrow-${item.slug})`}
-        />
-        <line
-          x1="350"
-          y1="88"
-          x2="265"
-          y2="46"
-          stroke={axisColor(n3?.axis)}
-          strokeWidth="1.8"
-          markerEnd={`url(#arrow-${item.slug})`}
-        />
-
-        {/* Lower Left Node */}
-        <rect
-          x="8"
-          y="88"
-          width="126"
-          height="46"
-          rx="7"
-          fill="#fff"
-          stroke={axisColor(n1?.axis)}
-          strokeWidth="2"
-        />
-        <text x="71" y="104" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#1c1917">
-          {n1?.id}
-        </text>
-        <text x="71" y="116" textAnchor="middle" fontSize="7.8" fill="#44403c">
-          {n1?.label.slice(0, 24)}
-        </text>
-        <text x="71" y="128" textAnchor="middle" fontSize="7.3" fontWeight="600" fill={axisColor(n1?.axis)}>
-          {n1?.role} · {n1?.axis ?? 'Support'}
-        </text>
-
-        {/* Lower Center Node */}
-        <rect
-          x="147"
-          y="88"
-          width="126"
-          height="46"
-          rx="7"
-          fill="#fff"
-          stroke={axisColor(n2?.axis)}
-          strokeWidth="2"
-          strokeDasharray={n2?.axis === 'Inference' ? '4 2' : undefined}
-        />
-        <text x="210" y="104" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#1c1917">
-          {n2?.id}
-        </text>
-        <text x="210" y="116" textAnchor="middle" fontSize="7.8" fill="#44403c">
-          {n2?.label.slice(0, 24)}
-        </text>
-        <text x="210" y="128" textAnchor="middle" fontSize="7.3" fontWeight="600" fill={axisColor(n2?.axis)}>
-          {n2?.role} · {n2?.axis ?? 'Logic'}
-        </text>
-
-        {/* Lower Right Node */}
-        <rect
-          x="286"
-          y="88"
-          width="126"
-          height="46"
-          rx="7"
-          fill={n3?.role === 'Synthesis' ? '#f0fdfa' : '#fff'}
-          stroke={axisColor(n3?.axis)}
-          strokeWidth="2"
-          strokeDasharray={isPlaceholder && n3?.role === 'Synthesis' ? '3 3' : undefined}
-        />
-        <text x="349" y="104" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#1c1917">
-          {n3?.id}
-        </text>
-        <text x="349" y="116" textAnchor="middle" fontSize="7.8" fill="#44403c">
-          {n3?.label.slice(0, 24)}
-        </text>
-        <text x="349" y="128" textAnchor="middle" fontSize="7.3" fontWeight="600" fill={axisColor(n3?.axis)}>
-          {n3?.role} · {n3?.axis ?? 'Synthesis'}
-        </text>
+        {children.map((child, i) => {
+          const cx = slot * i + slot / 2;
+          const color = axisColor(child.axis);
+          return (
+            <g key={child.id}>
+              <line x1={cx} y1="92" x2={210} y2="46" stroke={color} strokeWidth="1.8" />
+              <rect x={cx - 66} y="92" width="132" height="46" rx="7" fill="#fff" stroke={color} strokeWidth="2" />
+              <text x={cx} y="111" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#1c1917">
+                {child.label}
+              </text>
+              <text x={cx} y="126" textAnchor="middle" fontSize="7.8" fontWeight="600" fill={color}>
+                disputes {child.axis === 'Inference' ? 'reasoning' : child.axis?.toLowerCase()}
+              </text>
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
@@ -187,7 +75,7 @@ function DivergenceSplitBar({
   return (
     <div>
       <div className="mb-1 flex items-center justify-between text-[11px] text-stone-600">
-        <span className="font-semibold text-stone-800">3-Axis Divergence Split</span>
+        <span className="font-semibold text-stone-800">Where the challenges are</span>
         <span>
           Evidence {counts.Evidence} · Reasoning {counts.Inference} · Values {counts.Value}
         </span>
@@ -224,17 +112,15 @@ export function FlagshipShowcase({ termMode, flagships }: FlagshipShowcaseProps)
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#cd760e]">
             <Sparkles className="h-3.5 w-3.5" />
-            On the Platform Today
+            Read these first
           </span>
           <h2 id="flagship-heading" className="mt-1 font-serif text-2xl font-bold text-[#16325c]">
-            Flagship Deep Debates (1–2 Reference Sabhas)
+            Two sample debates
           </h2>
         </div>
         <p className="max-w-lg text-xs text-stone-600">
-          Rather than diluting attention across hundreds of shallow threads, we build one or two
-          reference debates to full canonical depth—showing exact{' '}
-          {dualTerm(termMode, 'evidence', 'Pramāṇa')},{' '}
-          {dualTerm(termMode, 'opposing steelmen', 'Pūrvapakṣa')}, and open cruxes.
+          Short starting maps written by the project team with AI help. No outside expert has
+          reviewed them, and none is settled. Tell us what is wrong or missing.
         </p>
       </div>
 
@@ -294,7 +180,7 @@ export function FlagshipShowcase({ termMode, flagships }: FlagshipShowcaseProps)
               <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-3 text-xs">
                 <div className="flex items-center gap-1.5 font-bold text-amber-950">
                   <Crosshair className="h-3.5 w-3.5 text-[#cd760e]" />
-                  Double Crux Spotlight (What Would Move Both Sides?)
+                  What would change minds
                 </div>
                 <p className="mt-1 text-stone-800">{item.doubleCrux}</p>
               </div>
@@ -310,16 +196,14 @@ export function FlagshipShowcase({ termMode, flagships }: FlagshipShowcaseProps)
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
-                  <strong>{item.steelmanCount}</strong> steelman-verified
+                  <strong>{item.steelmanCount}</strong> endorsed by the other side
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <BookOpen className="h-3.5 w-3.5 text-sky-700" />
                   <strong>{item.sourceCount}</strong> {dualTerm(termMode, 'sources', 'Pramāṇa')}
                 </span>
                 <span className="text-[11px] text-stone-500">
-                  {item.isPlaceholderExpansion
-                    ? 'Expanding starter seed → deep build next'
-                    : 'Reference flagship · live DAG'}
+                  Unreviewed starting draft
                 </span>
               </div>
 
@@ -328,7 +212,7 @@ export function FlagshipShowcase({ termMode, flagships }: FlagshipShowcaseProps)
                   href={`/sabhas/${encodeURIComponent(item.slug)}`}
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#16325c] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1e4378]"
                 >
-                  Open Interactive Graph &amp; Steelman Gate <ArrowRight className="h-3.5 w-3.5" />
+                  Read this debate <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
                   href={`/api/sabhas/${encodeURIComponent(item.slug)}/brief?format=md`}

@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import {
   Actor,
   DivergenceAxis,
@@ -10,6 +10,7 @@ import {
   SensitivityTier,
 } from '../domain/index';
 import {
+  BundleNode,
   BundleValidationResult,
   SamvaadaBundle,
   validateSamvaadaBundle,
@@ -278,6 +279,17 @@ class SabhaStore {
           ]);
 
           const uuidToKey = new Map(dbNodes.map((n) => [n.id, n.canonicalKey]));
+          // Citations and falsification triggers are kept only in the revision snapshots.
+          const dbRevisions = dbNodes.length
+            ? await db
+                .select()
+                .from(nodeRevisions)
+                .where(inArray(nodeRevisions.nodeId, dbNodes.map((n) => n.id)))
+            : [];
+          dbRevisions.sort((a, b) => a.revisionNum - b.revisionNum);
+          const snapshots = new Map(
+            dbRevisions.map((r) => [r.nodeId, r.snapshot as Partial<BundleNode>]),
+          );
           const graph = new EpistemicGraph();
           const stewardActor: Actor = {
             id: sabhaRow.stewardActorId,
@@ -364,8 +376,8 @@ class SabhaStore {
               ...(n.samsaya ? { samsaya: n.samsaya } : {}),
               statement: n.statement,
               steelman_verified: n.steelmanVerified,
-              citations: n.hasPramana ? ['registered'] : [],
-              falsification_triggers: [],
+              citations: snapshots.get(n.id)?.citations ?? [],
+              falsification_triggers: snapshots.get(n.id)?.falsification_triggers ?? [],
             })),
             edges: dbEdges.map((e) => ({
               id: e.id,
@@ -650,7 +662,7 @@ class SabhaStore {
           const [targetNodeRow] = await db
             .select()
             .from(nodes)
-            .where(eq(nodes.canonicalKey, input.targetNodeId))
+            .where(and(eq(nodes.sabhaId, sabhaRow.id), eq(nodes.canonicalKey, input.targetNodeId)))
             .limit(1);
           if (!targetNodeRow) {
             throw new EpistemicDomainError(

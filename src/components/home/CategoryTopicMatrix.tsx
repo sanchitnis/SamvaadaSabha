@@ -18,9 +18,8 @@ import {
   DOMAIN_CATEGORIES,
   type CatalogTopic,
   type DomainCategoryId,
-  type TopicStatusKind,
 } from '@/services/frontpageCatalog';
-import { StatusPill, TOPIC_STATUS_META } from './StatusIconBadge';
+import { StatusPill } from './StatusIconBadge';
 
 interface CategoryTopicMatrixProps {
   liveSabhas: SabhaSummaryItem[];
@@ -36,7 +35,7 @@ const CATEGORY_ICON: Record<DomainCategoryId, React.ComponentType<{ className?: 
 };
 
 export function CategoryTopicMatrix({ liveSabhas }: CategoryTopicMatrixProps) {
-  const [filter, setFilter] = useState<FilterMode>('all');
+  const [filter, setFilter] = useState<FilterMode>('live');
   const [selectedPlaceholder, setSelectedPlaceholder] = useState<CatalogTopic | null>(null);
 
   const liveBySlug = useMemo(
@@ -55,16 +54,6 @@ export function CategoryTopicMatrix({ liveSabhas }: CategoryTopicMatrixProps) {
     return true;
   };
 
-  const legendKeys: TopicStatusKind[] = [
-    'deep-flagship',
-    'contested',
-    'provisional-siddhanta',
-    'steelman-verified',
-    'sensitive',
-    'forecast',
-    'placeholder',
-  ];
-
   return (
     <section
       id="categories-matrix"
@@ -76,15 +65,14 @@ export function CategoryTopicMatrix({ liveSabhas }: CategoryTopicMatrixProps) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#108a80]">
-              Global Domain Directory
+              Topic directory
             </span>
             <h2 id="categories-heading" className="mt-1 font-serif text-2xl font-bold text-[#16325c]">
-              4 Categories &amp; Key Debate Topics
+              Sample debates and proposed topics
             </h2>
             <p className="mt-1 max-w-2xl text-xs text-stone-600">
-              Every topic carries an explicit epistemic status glyph (shape + icon + label)—showing
-              at a glance which debates are live deep graphs, sensitive/anonymous, time-bound
-              forecasts, or open placeholders awaiting sources.
+              Only topics marked “Open Sabha” have an argument map. The others are questions we would like
+              experts to help start.
             </p>
           </div>
 
@@ -95,11 +83,11 @@ export function CategoryTopicMatrix({ liveSabhas }: CategoryTopicMatrixProps) {
           >
             {(
               [
-                ['all', `All Topics (${CATALOG_TOPICS.length})`],
-                ['live', `Live Seeded (${liveSabhas.length})`],
+                ['live', `With a debate (${liveSabhas.length})`],
+                ['all', `All topics (${CATALOG_TOPICS.length})`],
                 ['forecast', 'Forecasts'],
                 ['sensitive', 'Sensitive'],
-                ['placeholder', 'Placeholders'],
+                ['placeholder', 'Proposed'],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -119,26 +107,9 @@ export function CategoryTopicMatrix({ liveSabhas }: CategoryTopicMatrixProps) {
           </div>
         </div>
 
-        {/* Pictorial Status Icon Legend */}
-        <div className="mt-5 rounded-xl border border-stone-200 bg-[#faf8f5] p-3">
-          <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-stone-600">
-            Pictorial Status Key (Accessible Shape + Icon + Label)
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {legendKeys.map((statusKey) => (
-              <div key={statusKey} className="flex items-center gap-1.5">
-                <StatusPill status={statusKey} compact />
-                <span className="hidden text-[11px] text-stone-500 xl:inline">
-                  {TOPIC_STATUS_META[statusKey].label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* 4 Category Cards */}
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
-          {DOMAIN_CATEGORIES.map((category) => {
+          {DOMAIN_CATEGORIES.filter((c) => CATALOG_TOPICS.some((t) => t.categoryId === c.id && matchesFilter(t))).map((category) => {
             const Icon = CATEGORY_ICON[category.id];
             const topics = CATALOG_TOPICS.filter(
               (t) => t.categoryId === category.id && matchesFilter(t),

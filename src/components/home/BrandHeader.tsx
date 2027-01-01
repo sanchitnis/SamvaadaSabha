@@ -63,16 +63,16 @@ export function BrandHeader({
             className="flex flex-wrap items-center gap-4 text-xs font-medium text-stone-700"
           >
             <a href="#why-samvaada" className="hover:text-[#16325c]">
-              Why &amp; How
+              Why
+            </a>
+            <a href="#works-today" className="hover:text-[#16325c]">
+              What works today
             </a>
             <a href="#flagship-debates" className="hover:text-[#16325c]">
-              Flagship Debates
+              Sample debates
             </a>
             <a href="#categories-matrix" className="hover:text-[#16325c]">
-              Categories &amp; Topics
-            </a>
-            <a href="#epistemic-toolkit" className="hover:text-[#16325c]">
-              Toolkit &amp; Roles
+              Topics
             </a>
           </nav>
 
@@ -109,7 +109,7 @@ export function BrandHeader({
               href={`/sabhas/${encodeURIComponent(primarySabhaSlug)}`}
               className="hidden items-center gap-1.5 rounded-lg bg-[#16325c] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1e4378] lg:inline-flex"
             >
-              Open Sabha Workbench <ArrowRight className="h-3.5 w-3.5" />
+              Open the debates <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

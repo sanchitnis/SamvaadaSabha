@@ -25,6 +25,10 @@
 * **Hosting Decision (`ADR-004`):** Accepted **Vercel** (`sanjay.chitnis@gmail.com`, project `samvaadasabha` / `prj_avoNLk5wtV8NKo9E0KLcEsWre4zr`) + **Neon Postgres** (`hidden-wave-02983497`, branch `production`).
 * **Next:** Push to GitHub `main` (auto-deploys to Vercel), add `DATABASE_URL` in Vercel Env Vars (app runs in seed fallback until set, and auto-seeds Neon on first request once set), then start **Sprint 4**.
 
+## After changing sample content
+Seeding skips Sabhas that already exist, so run `npm run db:sync-seed` (dry run), then
+`npm run db:sync-seed -- --apply` against the production `DATABASE_URL`.
+
 ## Next
 1. Human PO confirmation on `ADR-004` stack to kick off `ST-101`–`ST-103`, `ST-201`, and `CI-01` in disjoint parallel lanes.
 2. Package `purushartha-alignment` Round 1 (`A-000`–`A-002`, `RT-01`–`RT-08`, Round 1 reviews) as the `ST-201` seed `Samvaada Bundle` for Checkpoint B.
